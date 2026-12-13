@@ -4,8 +4,22 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Lumexeda | Studio &amp; Media</title>
-<meta name="description" content="Lumexeda Studio & Media — a full-service creative studio. Production, brand identity, social media management, content strategy, reels, websites and analytics. One partner. All solutions.">
+<meta name="description" content="Lumexeda Studio &amp; Media is a Cairo-based marketing and media production studio for clinics, doctors and growing brands: content strategy, scripts, shooting, reels, design, social media management, websites and monthly reporting.">
+<link rel="canonical" href="https://lumexeda-studio.vercel.app/">
+<meta name="theme-color" content="#141419">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Lumexeda Studio &amp; Media">
+<meta property="og:title" content="Lumexeda | Studio &amp; Media">
+<meta property="og:description" content="Strategy, shooting, reels, design, publishing and websites for clinics, doctors and growing brands. One partner. All solutions.">
+<meta property="og:url" content="https://lumexeda-studio.vercel.app/">
+<meta property="og:image" content="https://lumexeda-studio.vercel.app/images/tech-lumexeda-new.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Lumexeda | Studio &amp; Media">
+<meta name="twitter:description" content="Strategy, shooting, reels, design, publishing and websites for clinics, doctors and growing brands.">
+<meta name="twitter:image" content="https://lumexeda-studio.vercel.app/images/tech-lumexeda-new.jpg">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","name":"Lumexeda Studio & Media","url":"https://lumexeda-studio.vercel.app/","logo":"https://lumexeda-studio.vercel.app/images/logo-lx.png","email":"lumexeda@gmail.com","telephone":"+201091128261","sameAs":["https://www.instagram.com/lumexeda","https://www.tiktok.com/@lumexeda1"]}</script>
 <link rel="icon" type="image/png" href="images/favicon.png">
+<link rel="apple-touch-icon" href="images/favicon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=Oswald:wght@300;400;500&family=Archivo:wght@400;500;600&family=Poppins:wght@500;600&display=swap" rel="stylesheet">
@@ -158,7 +172,7 @@ section{padding:96px 0}
 .tlinks a:hover{color:#fff;gap:11px}
 /* SERVICES */
 .services{background:var(--paper-2)}
-.svc-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--line);border:1px solid var(--line)}
+.svc-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:1px;background:var(--line);border:1px solid var(--line)}
 .svc{background:var(--paper-2);padding:34px 26px;transition:background .25s,transform .25s}
 .svc:hover{background:var(--paper);transform:translateY(-4px)}
 .svc .num{font-family:'Oswald',sans-serif;font-weight:300;font-size:12px;letter-spacing:.3em;color:var(--blue)}
@@ -386,6 +400,20 @@ a.rcard{display:block;color:inherit;text-decoration:none}
 .reach-note{margin:26px 0 0;font-size:11.5px;color:rgba(20,20,25,.55);max-width:660px}
 @media(max-width:640px){.reach-tiles{grid-template-columns:1fr;gap:12px}.reach-tile{padding:16px}}
 figure.reel{margin:0}.reel video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}.reel.is-playing .play{display:none}.reel-src{position:absolute;top:8px;left:8px;z-index:2;font-size:11px;color:#fff;text-decoration:none;background:rgba(16,22,35,.78);padding:5px 9px;border-radius:999px}
+
+/* PROCESS */
+.process{margin-top:64px}
+.process .subhead{margin:0 0 22px}
+.process-steps{list-style:none;display:grid;grid-template-columns:repeat(4,1fr);gap:18px;counter-reset:none}
+.process-steps li{position:relative;background:#fff;border:1px solid var(--line);border-radius:16px;padding:26px 22px 24px;transition:transform .25s,box-shadow .25s}
+.process-steps li:hover{transform:translateY(-4px);box-shadow:0 16px 34px rgba(20,20,25,.1)}
+.process-steps li span{font-family:'Oswald',sans-serif;font-weight:300;font-size:12px;letter-spacing:.3em;color:var(--blue)}
+.process-steps h4{font-family:'Anton',sans-serif;font-weight:400;text-transform:uppercase;font-size:22px;color:var(--navy);margin:12px 0 8px;letter-spacing:.02em}
+.process-steps p{font-size:13.5px;color:rgba(20,20,25,.64);line-height:1.55}
+.process-steps li:not(:last-child)::after{content:"→";position:absolute;right:-14px;top:50%;transform:translateY(-50%);color:var(--blue);font-size:14px;z-index:1}
+@media (max-width:1020px){.process-steps{grid-template-columns:repeat(2,1fr)}.process-steps li::after{display:none}}
+@media (max-width:760px){.process-steps{grid-template-columns:1fr}.process{margin-top:48px}}
+a:focus-visible,button:focus-visible{outline:2px solid var(--blue-bright);outline-offset:3px;border-radius:6px}
 </style>
 </head>
 <body>
@@ -399,11 +427,12 @@ figure.reel{margin:0}.reel video{position:absolute;inset:0;width:100%;height:100
       <a href="#about">About</a>
       <a href="#websites">Websites</a>
       <a href="#studio">Studio</a>
+      <a href="#services">Services</a>
       <a href="#work">Work</a>
       <a href="#contact">Contact</a>
     </div>
     <a class="btn btn-navy btn-nav" href="https://wa.me/201091128261" target="_blank" rel="noopener">Start a Project</a>
-    <button class="burger" id="burger" aria-label="Menu"><span></span><span></span><span></span></button>
+    <button class="burger" id="burger" aria-label="Menu" aria-controls="mmenu" aria-expanded="false"><span></span><span></span><span></span></button>
   </div>
 </nav>
 <div class="mobile-menu" id="mmenu">
@@ -411,6 +440,7 @@ figure.reel{margin:0}.reel video{position:absolute;inset:0;width:100%;height:100
   <a href="#about">About</a>
   <a href="#websites">Websites</a>
   <a href="#studio">Studio</a>
+  <a href="#services">Services</a>
   <a href="#work">Work</a>
   <a href="#contact">Contact</a>
   <a href="https://wa.me/201091128261" target="_blank" rel="noopener" style="color:#9FB0FF">Start a Project ↗</a>
@@ -427,7 +457,7 @@ figure.reel{margin:0}.reel video{position:absolute;inset:0;width:100%;height:100
     <p class="hero-tag rise d2">Marketing Company &amp; Media Production House</p>
     <h1 class="hero-logo rise d3"><span class="b">Lume</span><span class="x">x</span>eda<span class="ast">✳</span></h1>
     <p class="hero-sub rise d4">Studio &amp; Media</p>
-    <p class="hero-copy rise d5">We own your brand from A to Z — branding, copywriting and ideas, content shooting and directing, publishing, and the follow-up that keeps it growing. One partner. All solutions.</p>
+    <p class="hero-copy rise d5">For clinics, doctors and growing brands: we take your page from A to Z, from strategy and scripts to shooting, publishing and the monthly follow-up that keeps it growing. One partner. All solutions.</p>
     <div class="hero-cta rise d6">
       <a class="btn btn-navy" href="https://wa.me/201091128261" target="_blank" rel="noopener">Start a Project</a>
       <a class="btn btn-ghost" href="#reels">See Our Work</a>
@@ -435,8 +465,8 @@ figure.reel{margin:0}.reel video{position:absolute;inset:0;width:100%;height:100
   </div>
   <div class="marquee" aria-hidden="true">
     <div class="marquee-track">
-      <span>Professional Production <i class="star">✳</i> Brand Identity <i class="star">✳</i> Copywriting &amp; Scripts <i class="star">✳</i> Social Media Management <i class="star">✳</i> Content Strategy <i class="star">✳</i> Shooting &amp; Directing <i class="star">✳</i> Reels &amp; Short-Form <i class="star">✳</i> Websites &amp; Portfolios <i class="star">✳</i> Publishing <i class="star">✳</i> Creative Concepts <i class="star">✳</i> Social Media Designs <i class="star">✳</i> Analytics &amp; Reporting <i class="star">✳</i></span>
-      <span>Professional Production <i class="star">✳</i> Brand Identity <i class="star">✳</i> Copywriting &amp; Scripts <i class="star">✳</i> Social Media Management <i class="star">✳</i> Content Strategy <i class="star">✳</i> Shooting &amp; Directing <i class="star">✳</i> Reels &amp; Short-Form <i class="star">✳</i> Websites &amp; Portfolios <i class="star">✳</i> Publishing <i class="star">✳</i> Creative Concepts <i class="star">✳</i> Social Media Designs <i class="star">✳</i> Analytics &amp; Reporting <i class="star">✳</i></span>
+      <span>Professional Production <i class="star">✳</i> Brand Identity <i class="star">✳</i> Social Media Management <i class="star">✳</i> Social Media Designs <i class="star">✳</i> Content Strategy <i class="star">✳</i> Reels &amp; Short-Form <i class="star">✳</i> Creative Concepts <i class="star">✳</i> Copywriting &amp; Scripts <i class="star">✳</i> Websites &amp; Digital Products <i class="star">✳</i> Analytics &amp; Reporting <i class="star">✳</i></span>
+      <span>Professional Production <i class="star">✳</i> Brand Identity <i class="star">✳</i> Social Media Management <i class="star">✳</i> Social Media Designs <i class="star">✳</i> Content Strategy <i class="star">✳</i> Reels &amp; Short-Form <i class="star">✳</i> Creative Concepts <i class="star">✳</i> Copywriting &amp; Scripts <i class="star">✳</i> Websites &amp; Digital Products <i class="star">✳</i> Analytics &amp; Reporting <i class="star">✳</i></span>
     </div>
   </div>
 </header>
@@ -623,6 +653,17 @@ figure.reel{margin:0}.reel video{position:absolute;inset:0;width:100%;height:100
       <div class="svc"><span class="num">06</span><svg viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="2.2"/><path d="M7 2v20M17 2v20M2 12h20M2 7h5M2 17h5M17 17h5M17 7h5"/></svg><h3>Reels &amp; Short-Form Videos</h3><p>Creative reels, trending edits and storytelling videos that drive reach and results.</p></div>
       <div class="svc"><span class="num">07</span><svg viewBox="0 0 24 24"><path d="M9 18h6M10 22h4"/><path d="M12 2a7 7 0 00-4 12.7c.6.5 1 1.3 1 2.1V17h6v-.2c0-.8.4-1.6 1-2.1A7 7 0 0012 2z"/></svg><h3>Creative Concepts</h3><p>Fresh ideas, content angles and campaign concepts that make your brand stand out.</p></div>
       <div class="svc"><span class="num">08</span><svg viewBox="0 0 24 24"><path d="M3 3v18h18"/><path d="M7 14l4-4 4 3 5-6"/></svg><h3>Analytics &amp; Reporting</h3><p>Performance tracking, insights and monthly reports to measure growth and optimize results.</p></div>
+      <div class="svc"><span class="num">09</span><svg viewBox="0 0 24 24"><path d="M4 4h16v12H8l-4 4V4z"/><path d="M8 9h8M8 12h5"/></svg><h3>Copywriting &amp; Scripts</h3><p>Captions, reel scripts and page copy written in your brand's voice, in Arabic or English.</p></div>
+      <div class="svc"><span class="num">10</span><svg viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="15" rx="2"/><path d="M2 8h20M6 6h.01M9 6h.01M8 13l-2 2 2 2M16 13l2 2-2 2"/></svg><h3>Websites &amp; Digital Products</h3><p>Websites, online stores and portfolios, designed, built and launched by our technical team.</p></div>
+    </div>
+    <div class="process fi" aria-label="How we work">
+      <p class="subhead">How We Work</p>
+      <ol class="process-steps">
+        <li><span>01</span><h4>Plan</h4><p>Study your market and competitors, then set the strategy, content pillars and monthly plan.</p></li>
+        <li><span>02</span><h4>Create</h4><p>Write the ideas and scripts, shoot and direct in our studio or on location, then edit and design.</p></li>
+        <li><span>03</span><h4>Publish</h4><p>Post on a steady rhythm across your platforms and manage the page day to day.</p></li>
+        <li><span>04</span><h4>Report</h4><p>Track performance and send a monthly report with what worked and what comes next.</p></li>
+      </ol>
     </div>
   </div>
 </section>
@@ -648,27 +689,39 @@ figure.reel{margin:0}.reel video{position:absolute;inset:0;width:100%;height:100
     </div>
 
     <div class="client fi">
-      <div class="client-head"><span class="idx">01</span><h3>Dr. Menna</h3><span class="tag">Plastic Surgery — Social Media Management</span></div>
+      <div class="client-head"><span class="idx">01</span><h3>Dr. Menna Abdelhafez</h3><span class="tag">Plastic &amp; Aesthetic Surgery — Social Media Management</span></div>
       <p class="client-desc">Monthly content plans, reel scripts and Canva-crafted campaign designs for a plastic surgery page — photographed in our studio, published and reported every month.</p>
-      <a class="dlink" href="https://drive.google.com/drive/folders/1gmnBYAscv4QC9ce-ds8uHvAwC3l50Upi" target="_blank" rel="noopener">See the full project on Drive ↗</a>
       <div class="rail-wrap">
         <div class="rail-nav"><button class="rnav" data-dir="-1" aria-label="Previous"><svg viewBox="0 0 24 24"><path d="M15 18l-6-6 6-6"/></svg></button><button class="rnav" data-dir="1" aria-label="Next"><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></button></div>
         <div class="rail">
-          <a class="rcard w-w" style="aspect-ratio:2/1" href="https://drive.google.com/drive/folders/1gmnBYAscv4QC9ce-ds8uHvAwC3l50Upi" target="_blank" rel="noopener"><img src="images/menna-are-you-ready.jpg" alt="Dr. Menna campaign design — Are you Ready" loading="lazy"><span class="cap">Campaign Design</span></a>
-          <a class="rcard w-p" href="https://drive.google.com/drive/folders/1gmnBYAscv4QC9ce-ds8uHvAwC3l50Upi" target="_blank" rel="noopener"><img src="images/menna-services-poster.jpg" alt="Dr. Menna services poster — plastic and aesthetic surgeon" loading="lazy"><span class="cap">Services Poster</span></a>
-          <a class="rcard w-p" href="https://drive.google.com/drive/folders/1gmnBYAscv4QC9ce-ds8uHvAwC3l50Upi" target="_blank" rel="noopener"><img src="images/menna-name-portrait.jpg" alt="Dr. Menna portrait design" loading="lazy"><span class="cap">Portrait Design</span></a>
-          <a class="rcard w-p" href="https://drive.google.com/drive/folders/1gmnBYAscv4QC9ce-ds8uHvAwC3l50Upi" target="_blank" rel="noopener"><img src="images/menna-seated-intro.jpg" alt="Dr. Menna seated introduction design" loading="lazy"><span class="cap">Introduction Design</span></a>
-          <a class="rcard w-p" href="https://drive.google.com/drive/folders/1gmnBYAscv4QC9ce-ds8uHvAwC3l50Upi" target="_blank" rel="noopener"><img src="images/menna-expert-series.jpg" alt="The Expert Series carousel — opening slide" loading="lazy"><span class="cap">The Expert Series 01</span></a>
-          <a class="rcard w-p" href="https://drive.google.com/drive/folders/1gmnBYAscv4QC9ce-ds8uHvAwC3l50Upi" target="_blank" rel="noopener"><img src="images/menna-about-her.jpg" alt="About her carousel slide" loading="lazy"><span class="cap">The Expert Series 02</span></a>
-          <a class="rcard w-p" href="https://drive.google.com/drive/folders/1gmnBYAscv4QC9ce-ds8uHvAwC3l50Upi" target="_blank" rel="noopener"><img src="images/menna-specialties.jpg" alt="Her specialties carousel slide" loading="lazy"><span class="cap">The Expert Series 03</span></a>
-          <a class="rcard w-p" href="https://drive.google.com/drive/folders/1gmnBYAscv4QC9ce-ds8uHvAwC3l50Upi" target="_blank" rel="noopener"><img src="images/menna-shoot-composition.jpg" alt="Photoshoot composition from the studio session" loading="lazy"><span class="cap">Studio Composition</span></a>
+          <div class="rcard w-w" style="aspect-ratio:2/1"><img src="images/menna-are-you-ready.jpg" alt="Dr. Menna Abdelhafez campaign design — Are you Ready" loading="lazy"><span class="cap">Campaign Design</span></div>
+          <div class="rcard w-p"><img src="images/menna-services-poster.jpg" alt="Dr. Menna Abdelhafez services poster — plastic and aesthetic surgeon" loading="lazy"><span class="cap">Services Poster</span></div>
+          <div class="rcard w-p"><img src="images/menna-name-portrait.jpg" alt="Dr. Menna Abdelhafez portrait design" loading="lazy"><span class="cap">Portrait Design</span></div>
+          <div class="rcard w-p"><img src="images/menna-seated-intro.jpg" alt="Dr. Menna Abdelhafez seated introduction design" loading="lazy"><span class="cap">Introduction Design</span></div>
+          <div class="rcard w-p"><img src="images/menna-expert-series.jpg" alt="The Expert Series carousel — opening slide" loading="lazy"><span class="cap">The Expert Series 01</span></div>
+          <div class="rcard w-p"><img src="images/menna-about-her.jpg" alt="About her carousel slide" loading="lazy"><span class="cap">The Expert Series 02</span></div>
+          <div class="rcard w-p"><img src="images/menna-specialties.jpg" alt="Her specialties carousel slide" loading="lazy"><span class="cap">The Expert Series 03</span></div>
+          <div class="rcard w-p"><img src="images/menna-shoot-composition.jpg" alt="Photoshoot composition from the studio session" loading="lazy"><span class="cap">Studio Composition</span></div>
         </div>
         <div class="rprog"><i></i></div>
       </div>
     </div>
 
     <div class="client fi">
-      <div class="client-head"><span class="idx">02</span><h3>Ahmed Farrag</h3><span class="tag">In Out Studio — Personal Brand Designs</span></div>
+      <div class="client-head"><span class="idx">02</span><h3>Lucin</h3><span class="tag">Aesthetic Clinic — Positioning &amp; Planning</span></div>
+      <p class="client-desc">Positioning for an aesthetic clinic, built from competitor research: eight content pillars, from clinic showcase to doctor branding, and a 30-day plan designed to stand out.</p>
+      <div class="rail-wrap">
+        <div class="rail-nav"><button class="rnav" data-dir="-1" aria-label="Previous"><svg viewBox="0 0 24 24"><path d="M15 18l-6-6 6-6"/></svg></button><button class="rnav" data-dir="1" aria-label="Next"><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></button></div>
+        <div class="rail">
+          <a class="rcard w-w" href="https://drive.google.com/file/d/1KNLYfEc48OwuQD4vneCrcyIHQORT2evV/view" target="_blank" rel="noopener"><img src="images/work-lucin-pillars.jpg" alt="Lucin — eight content pillars" loading="lazy"><span class="cap">Content Pillars</span></a>
+          <a class="rcard w-w" href="https://drive.google.com/file/d/1KNLYfEc48OwuQD4vneCrcyIHQORT2evV/view" target="_blank" rel="noopener"><img src="images/work-lucin-plan.jpg" alt="Lucin — proposed 30-day content plan" loading="lazy"><span class="cap">30-Day Plan</span></a>
+        </div>
+        <div class="rprog"><i></i></div>
+      </div>
+    </div>
+
+    <div class="client fi">
+      <div class="client-head"><span class="idx">03</span><h3>Ahmed Farrag</h3><span class="tag">In Out Studio — Personal Brand Designs</span></div>
       <p class="client-desc">A founder-led personal brand for the architect behind In Out Studio — from the pre-shoot content direction to a complete social media design system of founder portraits, campaign posts and brand statements.</p>
       <a class="dlink" href="https://drive.google.com/drive/folders/1DqH-COUsjvvAJjcgBxJNyFRmbGbGfTTI" target="_blank" rel="noopener">See the full project on Drive ↗</a>
       <div class="rail-wrap">
@@ -691,7 +744,7 @@ figure.reel{margin:0}.reel video{position:absolute;inset:0;width:100%;height:100
     </div>
 
     <div class="client fi">
-      <div class="client-head"><span class="idx">03</span><h3>Mai Abdelhafez</h3><span class="tag">Interior Design — Strategy &amp; Content</span></div>
+      <div class="client-head"><span class="idx">04</span><h3>Mai Abdelhafez</h3><span class="tag">Interior Design — Strategy &amp; Content</span></div>
       <p class="client-desc">A full social media direction for an interior design studio: competitor study, positioning from portfolio to design authority, a three-month roadmap and monthly feed grids.</p>
       <div class="rail-wrap">
         <div class="rail-nav"><button class="rnav" data-dir="-1" aria-label="Previous"><svg viewBox="0 0 24 24"><path d="M15 18l-6-6 6-6"/></svg></button><button class="rnav" data-dir="1" aria-label="Next"><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></button></div>
@@ -706,24 +759,13 @@ figure.reel{margin:0}.reel video{position:absolute;inset:0;width:100%;height:100
     </div>
 
     <div class="client fi">
-      <div class="client-head"><span class="idx">04</span><h3>Halawa Flowers</h3><span class="tag">Florist — Concepts &amp; Storytelling</span></div>
-      <p class="client-desc">People-first gifting stories and flower-craft concepts, built on a competitor study and a phased content roadmap.</p>
+      <div class="client-head"><span class="idx">05</span><h3>Halawa Flowers</h3><span class="tag">Florist — Strategy, Concepts &amp; Post Designs</span></div>
+      <p class="client-desc">People-first gifting stories and flower-craft concepts built on a competitor study and a phased roadmap, then designed post by post for the feed: gifting stories, seasonal boxes and bouquets.</p>
       <div class="rail-wrap">
         <div class="rail-nav"><button class="rnav" data-dir="-1" aria-label="Previous"><svg viewBox="0 0 24 24"><path d="M15 18l-6-6 6-6"/></svg></button><button class="rnav" data-dir="1" aria-label="Next"><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></button></div>
         <div class="rail">
           <div class="rcard w-w"><img src="images/work-halawa-concepts.jpg" alt="Halawa Flowers — people-first gifting stories and flower-craft concepts" loading="lazy"><span class="cap">Content Concepts</span></div>
           <div class="rcard w-w"><img src="images/work-halawa-study.jpg" alt="Halawa Flowers — competitor comparison study" loading="lazy"><span class="cap">Competitor Study</span></div>
-        </div>
-        <div class="rprog"><i></i></div>
-      </div>
-    </div>
-
-    <div class="client fi">
-      <div class="client-head"><span class="idx">05</span><h3>Halawa Flowers</h3><span class="tag">Florist — Post &amp; Carousel Designs</span></div>
-      <p class="client-desc">The feed work behind the Halawa Flowers page: gifting stories, seasonal boxes and bouquets, designed post by post for the grid and the story.</p>
-      <div class="rail-wrap">
-        <div class="rail-nav"><button class="rnav" data-dir="-1" aria-label="Previous"><svg viewBox="0 0 24 24"><path d="M15 18l-6-6 6-6"/></svg></button><button class="rnav" data-dir="1" aria-label="Next"><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></button></div>
-        <div class="rail">
           <a class="rcard w-p" href="https://drive.google.com/file/d/1fybEayV07Vc1kaKil49YjxjfJax5pwqr/view" target="_blank" rel="noopener"><img src="images/halawa-post-1.jpg" alt="Halawa Flowers post — the branded purple box with calla lilies and pink roses" loading="lazy"><span class="cap">The Purple Box</span></a>
           <a class="rcard w-p" href="https://drive.google.com/file/d/1vn2Whwuqqzp4tmp8eud7vouxavKpX2Tq/view" target="_blank" rel="noopener"><img src="images/halawa-post-2.jpg" alt="Halawa Flowers post — a wrapped pink lily and rose bouquet in a garden" loading="lazy"><span class="cap">Lilies &amp; Roses</span></a>
           <a class="rcard w-p" href="https://drive.google.com/file/d/1rnjWI0KpWmPaFwObDB24PQBbBQVrycDu/view" target="_blank" rel="noopener"><img src="images/halawa-post-3.jpg" alt="Halawa Flowers post — pink roses and a teddy bear in a car" loading="lazy"><span class="cap">Roses &amp; Teddy</span></a>
@@ -756,25 +798,13 @@ figure.reel{margin:0}.reel video{position:absolute;inset:0;width:100%;height:100
       </div>
     </div>
 
-    <div class="client fi" style="margin-bottom:0">
-      <div class="client-head"><span class="idx">07</span><h3>Lucin</h3><span class="tag">Fashion — Positioning &amp; Planning</span></div>
-      <p class="client-desc">Market positioning built from competitor research: eight content pillars and a 30-day plan designed to stand out.</p>
-      <div class="rail-wrap">
-        <div class="rail-nav"><button class="rnav" data-dir="-1" aria-label="Previous"><svg viewBox="0 0 24 24"><path d="M15 18l-6-6 6-6"/></svg></button><button class="rnav" data-dir="1" aria-label="Next"><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></button></div>
-        <div class="rail">
-          <a class="rcard w-w" href="https://drive.google.com/file/d/1KNLYfEc48OwuQD4vneCrcyIHQORT2evV/view" target="_blank" rel="noopener"><img src="images/work-lucin-pillars.jpg" alt="Lucin — eight content pillars" loading="lazy"><span class="cap">Content Pillars</span></a>
-          <a class="rcard w-w" href="https://drive.google.com/file/d/1KNLYfEc48OwuQD4vneCrcyIHQORT2evV/view" target="_blank" rel="noopener"><img src="images/work-lucin-plan.jpg" alt="Lucin — proposed 30-day content plan" loading="lazy"><span class="cap">30-Day Plan</span></a>
-        </div>
-        <div class="rprog"><i></i></div>
-      </div>
-    </div>
   </div>
 </section>
 <section id="results">
   <div class="wrap">
     <div class="sec-head fi">
       <div>
-        <p class="kicker">Proof, not promises</p>
+        <p class="kicker">Organic growth</p>
         <h2 class="sec condensed"><span class="b">Results</span><br>That Speak</h2>
       </div>
       <p class="sec-note">Organic growth, tracked and reported to each client every month. Figures stay in their reports, not on this page.</p>
@@ -783,7 +813,7 @@ figure.reel{margin:0}.reel video{position:absolute;inset:0;width:100%;height:100
       <div class="big">No Paid Ads.<br><span>Real Results.</span></div>
       <p>We don't push ad budgets. Strategy, content and consistency do the work — bringing our clients leads, bookings and growth organically, instead of spending on advertising.</p>
     </div>
-    <div class="reach stg"><p class="reach-lead">What moves an account is consistency, not spikes: a regular publishing rhythm, a plan behind every post, and organic reach that builds month after month. A single post can produce a spike; a page people come back to is built steadily.</p><p class="reach-note">Illustrative. Client performance figures stay in each client's private monthly report.</p><div class="reach-tiles" aria-label="Illustrative motion: organic reach rising over time"><div class="reach-tile"><span class="ri" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M2 12s3.6-6.5 10-6.5S22 12 22 12s-3.6 6.5-10 6.5S2 12 2 12Z"/><circle cx="12" cy="12" r="2.8"/></svg></span><b><span class="cnt2" data-to="100" data-suffix="K">0</span></b><span class="rl">Views</span></div><div class="reach-tile"><span class="ri" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.2"/><path d="M3 20c0-3.3 2.7-5.4 6-5.4s6 2.1 6 5.4"/><path d="M16.5 5.4a3.2 3.2 0 0 1 0 5.9"/><path d="M18 14.9c2 .7 3 2.4 3 5.1"/></svg></span><b><span class="cnt2" data-to="10" data-suffix="K">0</span></b><span class="rl">Followers</span></div><div class="reach-tile"><span class="ri" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 17.5 9.2 11l4 3.4L21 6.5"/><path d="M15.4 6.5H21v5.4"/></svg></span><b><span class="cnt2" data-to="240" data-prefix="+" data-suffix="%">0</span></b><span class="rl">Organic growth</span></div></div></div>
+    <div class="reach stg"><p class="reach-lead">What moves an account is consistency, not spikes: a regular publishing rhythm, a plan behind every post, and organic reach that builds month after month. A single post can produce a spike; a page people come back to is built steadily.</p></div>
   </div>
 </section>
 
@@ -833,7 +863,9 @@ figure.reel{margin:0}.reel video{position:absolute;inset:0;width:100%;height:100
       <a href="#about">About</a>
       <a href="#websites">Websites</a>
       <a href="#studio">Studio</a>
+      <a href="#services">Services</a>
       <a href="#work">Work</a>
+      <a href="#contact">Contact</a>
     </div>
     <div class="fs">
       <a href="https://www.instagram.com/lumexeda" target="_blank" rel="noopener" aria-label="Lumexeda on Instagram"><svg viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4.5"/><path d="M17.5 6.5h.01"/></svg></a>
@@ -851,8 +883,8 @@ figure.reel{margin:0}.reel video{position:absolute;inset:0;width:100%;height:100
 
 <script>
 var b=document.getElementById('burger'),m=document.getElementById('mmenu');
-b.addEventListener('click',function(){m.classList.toggle('open')});
-m.querySelectorAll('a').forEach(function(a){a.addEventListener('click',function(){m.classList.remove('open')})});
+b.addEventListener('click',function(){var o=m.classList.toggle('open');b.setAttribute('aria-expanded',o?'true':'false')});
+m.querySelectorAll('a').forEach(function(a){a.addEventListener('click',function(){m.classList.remove('open');b.setAttribute('aria-expanded','false')})});
 if('IntersectionObserver' in window){
   var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('vis');io.unobserve(e.target)}})},{threshold:.12});
   document.querySelectorAll('.fi,.stg').forEach(function(el){io.observe(el)});
