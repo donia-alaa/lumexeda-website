@@ -206,8 +206,17 @@ h2.sec{font-size:clamp(48px,7vw,108px);margin-top:18px}
 
 /* reels */
 .reels{background:var(--navy-2)}
-.reel-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:18px}
-.reel-grid>*:nth-child(5n+2),.reel-grid>*:nth-child(5n+4){margin-top:44px}
+.reel-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:16px}
+.reel-grid>*:nth-child(7n+2),.reel-grid>*:nth-child(7n+4),.reel-grid>*:nth-child(7n+6){margin-top:36px}
+.reel-feature{display:grid;grid-template-columns:minmax(260px,340px) 1fr;gap:70px;align-items:center;margin-bottom:70px}
+.reel-feature .reel{border-radius:22px;box-shadow:0 40px 80px rgba(0,0,0,.45)}
+.reel-feature .reel .play i{width:72px;height:72px}
+.rf-copy .tag{font-family:'Oswald',sans-serif;font-size:12px;letter-spacing:.32em;text-transform:uppercase;color:var(--sand);display:flex;align-items:center;gap:12px}
+.rf-copy .tag::before{content:"";width:9px;height:9px;border-radius:50%;background:#E5484D;animation:blink 1.2s steps(2) infinite}
+.rf-copy h3{font-family:'Anton',sans-serif;font-weight:400;text-transform:uppercase;font-size:clamp(44px,6vw,92px);line-height:.94;margin:18px 0 22px}
+.rf-copy p{color:var(--muted-l);font-size:16.5px;max-width:460px}
+.rf-copy ul{list-style:none;display:flex;flex-wrap:wrap;gap:10px;margin-top:26px}
+.rf-copy li{font-family:'Oswald',sans-serif;font-size:11.5px;letter-spacing:.18em;text-transform:uppercase;border:1px solid var(--line-l);padding:7px 14px;border-radius:999px}
 .reel{position:relative;display:block;border-radius:16px;overflow:hidden;aspect-ratio:9/16;background:var(--navy-4);margin:0;cursor:pointer;transition:transform .5s var(--out),box-shadow .5s}
 .reel:hover{transform:translateY(-8px);box-shadow:0 30px 60px rgba(0,0,0,.4)}
 .reel::after{content:"";position:absolute;inset:0;border-radius:inherit;border:1px solid rgba(217,199,167,0);transition:border-color .4s;pointer-events:none;z-index:3}
@@ -326,6 +335,42 @@ h2.sec{font-size:clamp(48px,7vw,108px);margin-top:18px}
 @media (max-width:1080px){.fprop{grid-template-columns:1fr;gap:30px}}
 @media (max-width:640px){.fprop .rcard{flex-basis:62vw}}
 
+/* designs flow */
+.flow{display:flex;align-items:center;gap:16px;flex-wrap:wrap;margin:-20px 0 36px}
+.flow span{display:flex;align-items:center;gap:10px;font-family:'Oswald',sans-serif;font-size:13px;letter-spacing:.16em;text-transform:uppercase}
+.flow b{font-weight:400;width:32px;height:32px;border-radius:50%;background:var(--navy);color:var(--beige);display:grid;place-items:center;font-size:11px;letter-spacing:.05em}
+.flow i{flex:0 0 46px;height:1px;background:var(--navy);opacity:.35;position:relative;overflow:hidden}
+.flow i::after{content:"";position:absolute;inset:0;background:var(--sand-2);transform:translateX(-100%);animation:flowline 2.4s var(--ease) infinite}
+@keyframes flowline{60%,100%{transform:translateX(100%)}}
+/* services list */
+.svc-list{border-top:1px solid var(--line-l);counter-reset:s}
+.srow{position:relative;display:grid;grid-template-columns:70px minmax(0,1.15fr) minmax(0,1fr) 56px;gap:30px;align-items:center;padding:30px 24px;border-bottom:1px solid var(--line-l);cursor:default;isolation:isolate;overflow:hidden;transition:color .45s}
+.srow::before{content:"";position:absolute;inset:0;background:var(--beige);transform:scaleY(0);transform-origin:bottom;transition:transform .55s var(--out);z-index:-1}
+.srow:hover,.srow:focus-visible{color:var(--navy)}
+.srow:hover::before,.srow:focus-visible::before{transform:none}
+.srow .sn{font-family:'Oswald',sans-serif;font-weight:300;font-size:13px;letter-spacing:.3em;color:var(--sand)}
+.srow:hover .sn{color:var(--sand-2)}
+.srow h3{font-family:'Anton',sans-serif;font-weight:400;text-transform:uppercase;font-size:clamp(26px,3.3vw,50px);line-height:1;transition:transform .55s var(--out)}
+.srow:hover h3{transform:translateX(14px)}
+.srow p{font-size:14.5px;color:var(--muted-l);transition:color .45s;max-width:420px}
+.srow:hover p{color:var(--muted)}
+.srow .sar{width:52px;height:52px;border-radius:50%;border:1px solid var(--line-l);display:grid;place-items:center;transition:transform .55s var(--out),background .4s,border-color .4s}
+.srow .sar svg{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.srow:hover .sar{transform:rotate(45deg);background:var(--navy);border-color:var(--navy);color:var(--beige)}
+.srow .sthumb{display:none}
+.svc-preview{position:fixed;left:0;top:0;width:260px;height:330px;margin:-165px 0 0 -130px;border-radius:16px;overflow:hidden;pointer-events:none;z-index:60;opacity:0;transform:scale(.6);transition:opacity .35s,transform .35s var(--out)}
+.svc-preview.on{opacity:1}
+.svc-preview img{width:100%;height:100%;object-fit:cover;box-shadow:0 30px 60px rgba(0,0,0,.45)}
+.js .svc-list .srow{opacity:0;transform:translateY(30px);transition:opacity .8s var(--ease),transform .8s var(--out),color .45s}
+.js .svc-list .srow.vis{opacity:1;transform:none}
+@media (max-width:860px){
+  .srow{grid-template-columns:44px 1fr 64px;gap:6px 16px;padding:22px 6px}
+  .srow p{grid-column:2/3;grid-row:2}
+  .srow .sar{display:none}
+  .srow .sthumb{display:block;grid-column:3;grid-row:1/3;width:64px;height:80px;border-radius:10px;object-fit:cover}
+  .srow:hover h3{transform:none}
+}
+
 /* services */
 .services{background:var(--navy-3)}
 .svc-grid{display:grid;grid-template-columns:repeat(5,1fr);border-top:1px solid var(--line-l);border-left:1px solid var(--line-l)}
@@ -386,7 +431,7 @@ h2.sec{font-size:clamp(48px,7vw,108px);margin-top:18px}
 .claim .box{width:36px;height:36px;background:var(--sand);color:var(--navy);display:grid;place-items:center;font-size:15px;border-radius:50%}
 
 /* results */
-.results{background:var(--beige-2)}
+.results{background:var(--beige)}
 .organic{background:var(--navy);color:var(--beige);border-radius:24px;padding:50px;display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center;position:relative;overflow:hidden}
 .organic::after{content:"✳";position:absolute;right:-30px;top:-70px;font-size:260px;line-height:1;color:rgba(217,199,167,.14);animation:spin 50s linear infinite}
 .organic .big{font-family:'Anton',sans-serif;text-transform:uppercase;font-size:clamp(34px,4.6vw,62px);line-height:1}
@@ -451,8 +496,9 @@ a:focus-visible,button:focus-visible,[tabindex]:focus-visible{outline:2px solid 
 /* ---------- responsive ---------- */
 @media (max-width:1080px){
   .svc-grid{grid-template-columns:repeat(2,1fr)}
-  .reel-grid{grid-template-columns:repeat(4,1fr)}
+  .reel-grid{gap:10px}
   .reel-grid>*{margin-top:0!important}
+  .reel-grid .rl{display:none}
   .tech-grid{grid-template-columns:1fr 1fr}
   .bento{grid-template-columns:1fr 1fr}
   .studio-intro{grid-template-columns:1fr;gap:26px}
@@ -475,6 +521,9 @@ a:focus-visible,button:focus-visible,[tabindex]:focus-visible{outline:2px solid 
   .chip.c1{left:-2%}.chip.c2{right:-2%}
   .sec-head{grid-template-columns:1fr;margin-bottom:40px}
   .reel-grid{grid-template-columns:repeat(2,1fr);gap:12px}
+  .reel-grid .rl{display:block}
+  .reel-feature{grid-template-columns:1fr;gap:28px;margin-bottom:44px}
+  .reel-feature .rf-media{max-width:300px;width:100%;margin:0 auto}
   .tech-grid,.bento,.testi-grid,.organic{grid-template-columns:1fr}
   .pcard.prop{grid-column:auto;padding:30px}
   .organic{padding:34px 26px}
@@ -520,11 +569,11 @@ a:focus-visible,button:focus-visible,[tabindex]:focus-visible{outline:2px solid 
     <a href="#top" class="wordmark" aria-label="Lumexeda home">Lumexeda<sup>✳</sup></a>
     <div class="nav-links">
       <a href="#reels">Reels</a>
-      <a href="#studio">Studio</a>
+      <a href="#websites">Websites</a>
       <a href="#designs">Designs</a>
+      <a href="#studio">Studio</a>
       <a href="#plans">Plans</a>
       <a href="#services">Services</a>
-      <a href="#websites">Websites</a>
       <a href="#about">About</a>
     </div>
     <a class="btn btn-sand btn-nav magnetic" href="https://wa.me/201091128261" target="_blank" rel="noopener">Start a Project</a>
@@ -533,11 +582,11 @@ a:focus-visible,button:focus-visible,[tabindex]:focus-visible{outline:2px solid 
 </nav>
 <div class="mobile-menu" id="mmenu">
   <a href="#reels">Reels</a>
-  <a href="#studio">Studio</a>
+  <a href="#websites">Websites</a>
   <a href="#designs">Designs</a>
+  <a href="#studio">Studio</a>
   <a href="#plans">Plans</a>
   <a href="#services">Services</a>
-  <a href="#websites">Websites</a>
   <a href="#about">About</a>
   <a href="#contact">Contact</a>
   <a class="mm-cta" href="https://wa.me/201091128261" target="_blank" rel="noopener">Start a project on WhatsApp ↗</a>
@@ -595,8 +644,8 @@ a:focus-visible,button:focus-visible,[tabindex]:focus-visible{outline:2px solid 
         <a class="dlink" href="https://drive.google.com/drive/folders/1xPA2BPpMxkdV_t_3fJOke3bxpVu8gnLv" target="_blank" rel="noopener">Browse all reels on Drive ↗</a>
       </div>
     </div>
+    <div class="reel-feature fi"><div class="rf-media"><figure class="reel"><video playsinline preload="none" poster="images/reels/reel-16-halawa-box.jpg" data-src="videos/reels/reel-florist-giftbox.mp4" width="720" height="1280" aria-label="Halawa Flowers reel — a florist building a branded purple box of roses and calla lilies"></video><span class="play"><i><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></i></span><a class="reel-src" href="https://drive.google.com/file/d/12m87nGaZXJjbNy9AO8gbCUNOrfzlRGwg/view" target="_blank" rel="noopener">Drive ↗</a><span class="rl">Halawa Flowers — The Box</span></figure></div><div class="rf-copy"><span class="tag">Featured reel</span><h3>Halawa Flowers<br><span class="o">The Box</span></h3><p>A reel we produced for Halawa Flowers: the florist building their signature purple box of roses and calla lilies, shot, styled and edited for the feed. Tap it to watch with sound.</p><ul><li>Shooting</li><li>Styling</li><li>Editing</li><li>Publishing</li></ul></div></div>
     <div class="reel-grid stg">
-      <figure class="reel"><video playsinline preload="none" poster="images/reels/reel-16-halawa-box.jpg" data-src="videos/reels/reel-florist-giftbox.mp4" width="720" height="1280" aria-label="Halawa Flowers reel — a florist building a branded purple box of roses and calla lilies"></video><span class="play"><i><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></i></span><a class="reel-src" href="https://drive.google.com/file/d/12m87nGaZXJjbNy9AO8gbCUNOrfzlRGwg/view" target="_blank" rel="noopener">Drive ↗</a><span class="rl">Halawa Flowers — The Box</span></figure>
       <figure class="reel"><video playsinline preload="none" poster="images/reels/reel-17-nubet-collection.jpg" data-src="videos/reels/reel-candles.mp4" width="720" height="1280" aria-label="NUBET reel — the full candle range styled on a fur throw"></video><span class="play"><i><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></i></span><a class="reel-src" href="https://drive.google.com/file/d/1tNssZvdWN21gdZoC28EuvaMJI6TiU7kT/view" target="_blank" rel="noopener">Drive ↗</a><span class="rl">NUBET — The Candle Collection</span></figure>
       <a class="reel" href="https://drive.google.com/file/d/1sSLuiH9NgAz4PI5FRkDhAIvc7DPk36Fd/view" target="_blank" rel="noopener"><img src="images/reels/reel-03-men-250-offers.jpg" alt="Men's clothing reel — the 250 offers" loading="lazy"><span class="play"><i><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></i></span><span class="rl">Men's Clothing — The 250 Offers</span></a>
       <a class="reel" href="https://drive.google.com/file/d/1bS0AFXxWlEuD1vauf4T_iHZoLV-ylclm/view" target="_blank" rel="noopener"><img src="images/reels/reel-15-halawa-story.jpg" alt="Halawa Flowers reel — a hand-tied bouquet for no occasion" loading="lazy"><span class="play"><i><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></i></span><span class="rl">Halawa Flowers — Flowers for No Reason</span></a>
@@ -615,216 +664,11 @@ a:focus-visible,button:focus-visible,[tabindex]:focus-visible{outline:2px solid 
   </div>
 </section>
 
-<section class="studio light" id="studio">
-  <div class="wrap">
-    <div class="studio-intro fi">
-      <div class="sec-head" style="margin:0;display:block">
-        <p class="sec-idx">02 · The space</p>
-        <h2 class="sec display"><span class="ln"><span>The</span></span><span class="ln"><span class="o">Studio</span></span></h2>
-      </div>
-      <div>
-        <p>A fully equipped shooting space with a white cyclorama, professional lighting and ten ready-made sets, built for product shoots, reels and campaigns. Available for client productions and studio bookings.</p>
-        <div class="feats"><span>White Cyclorama</span><span>Pro Lighting</span><span>10 Ready Sets</span><span>On-Location Too</span></div>
-        <a class="dlink" href="https://maps.app.goo.gl/dqaSqiDkCaVaj1jt9" target="_blank" rel="noopener">Visit the Studio ↗</a>
-      </div>
-    </div>
-    <div class="location-showcase fi" id="location-showcase" role="region" aria-label="Studio sets carousel" aria-roledescription="carousel">
-      <div class="location-head"><span>Location Setups</span><b>Ten sets. Your next scene.</b></div>
-      <div class="location-stage"><div class="location-ring">
-        <figure class="location-card is-active" style="--i:0" data-title="Brick Wall Desk"><img src="images/loc-01.jpg" alt="Lumexeda studio set: Desk set against a sunlit white brick wall with a plant and framed art" loading="eager"><figcaption>Brick Wall Desk</figcaption></figure>
-        <figure class="location-card" style="--i:1" data-title="Curtain Office"><img src="images/loc-02.jpg" alt="Lumexeda studio set: Office desk and chair in front of a dark curtain with window light" loading="eager"><figcaption>Curtain Office</figcaption></figure>
-        <figure class="location-card" style="--i:2" data-title="Conversation Set"><img src="images/loc-03.jpg" alt="Lumexeda studio set: Two beige armchairs facing each other with a floor lamp" loading="eager"><figcaption>Conversation Set</figcaption></figure>
-        <figure class="location-card" style="--i:3" data-title="Armchair &amp; Sunflowers"><img src="images/loc-04.jpg" alt="Lumexeda studio set: Tufted beige armchair with sunflowers and a plant by a cream curtain" loading="lazy"><figcaption>Armchair &amp; Sunflowers</figcaption></figure>
-        <figure class="location-card" style="--i:4" data-title="Lamp Desk"><img src="images/loc-05.jpg" alt="Lumexeda studio set: Desk set with a tripod floor lamp and framed art in warm light" loading="lazy"><figcaption>Lamp Desk</figcaption></figure>
-        <figure class="location-card" style="--i:5" data-title="Lounge Corner"><img src="images/loc-06.jpg" alt="Lumexeda studio set: Tufted armchair with cushions and a floor lamp by a curtain" loading="lazy"><figcaption>Lounge Corner</figcaption></figure>
-        <figure class="location-card" style="--i:6" data-title="Wood-Slat Office"><img src="images/loc-07.jpg" alt="Lumexeda studio set: Desk set on a wood-slat wall with a floral painting and a lamp" loading="lazy"><figcaption>Wood-Slat Office</figcaption></figure>
-        <figure class="location-card" style="--i:7" data-title="Brown Armchair"><img src="images/loc-08.jpg" alt="Lumexeda studio set: Brown tufted armchair against a sunlit brick wall" loading="lazy"><figcaption>Brown Armchair</figcaption></figure>
-        <figure class="location-card" style="--i:8" data-title="The Sofa Set"><img src="images/loc-09.jpg" alt="Lumexeda studio set: Sofa with cushions and a fur ottoman against a brick wall" loading="lazy"><figcaption>The Sofa Set</figcaption></figure>
-        <figure class="location-card" style="--i:9" data-title="Wood-Slat Corner"><img src="images/loc-10.jpg" alt="Lumexeda studio set: Accent chair on a wood-slat wall with sunflowers and a palm" loading="lazy"><figcaption>Wood-Slat Corner</figcaption></figure>
-      </div></div>
-      <div class="location-controls"><button type="button" class="location-prev" aria-label="Previous studio set">←</button><div class="location-status"><span class="location-count">01 / 10</span><p class="location-title">Brick Wall Desk</p></div><button type="button" class="location-next" aria-label="Next studio set">→</button><button type="button" class="location-pause" aria-label="Pause studio carousel">Ⅱ</button></div>
-      <p class="location-hint">Turns on its own · Swipe or use the arrows</p>
-    </div>
-  </div>
-</section>
-
-<section class="bts dark" id="bts">
-  <div class="wrap">
-    <div class="sec-head fi">
-      <div>
-        <p class="sec-idx">03 · On set</p>
-        <h2 class="sec display"><span class="ln"><span>Behind</span></span><span class="ln"><span class="o">the Scenes</span></span></h2>
-      </div>
-      <p class="sec-note">How a shoot day looks with us: lighting, framing and directing, in the studio and on location.</p>
-    </div>
-    <div class="rail-wrap fi">
-      <div class="rail"><figure class="rcard" data-lb="bts"><img src="images/bts-camera-seated.jpg" alt="Camera framing a seated portrait session" loading="lazy"><span class="cap">On the Cyclorama</span></figure><div class="rcard"><video src="images/bts-halawa-1.mp4" poster="images/bts-halawa-1.jpg" muted loop playsinline autoplay preload="metadata" aria-label="Halawa Flowers behind the scenes, shoot 1"></video><span class="cap">Halawa Flowers · On Set</span></div><figure class="rcard" data-lb="bts"><img src="images/bts-clinic-desk.jpg" alt="Camera setup for a clinic desk interview" loading="lazy"><span class="cap">Clinic Content</span></figure><div class="rcard"><video src="images/studio-cyclorama-white.mp4" muted loop playsinline autoplay preload="metadata" aria-label="Shooting on the white cyclorama"></video><span class="cap">The Cyclorama</span></div><div class="rcard"><video src="images/bts-nubet.mp4" poster="images/bts-nubet.jpg" muted loop playsinline autoplay preload="metadata" aria-label="NUBET candles being shot on the studio cyclorama"></video><span class="cap">NUBET · On Set</span></div><figure class="rcard" data-lb="bts"><img src="images/bts-office-wide.jpg" alt="Wide view of an office interview production" loading="lazy"><span class="cap">Office Interview</span></figure><figure class="rcard" data-lb="bts"><img src="images/bts-monitor-standing.jpg" alt="Camera monitor framing a standing portrait" loading="lazy"><span class="cap">On Monitor</span></figure><div class="rcard"><video src="images/bts-halawa-2.mp4" poster="images/bts-halawa-2.jpg" muted loop playsinline autoplay preload="metadata" aria-label="Halawa Flowers behind the scenes, shoot 2"></video><span class="cap">Halawa Flowers · On Set</span></div><figure class="rcard" data-lb="bts"><img src="images/bts-clinic-filming.jpg" alt="Filming a treatment demonstration at the clinic" loading="lazy"><span class="cap">On Location</span></figure><div class="rcard"><video src="images/studio-blue-setup.mp4" muted loop playsinline autoplay preload="metadata" aria-label="Creative blue-light studio setup"></video><span class="cap">Creative Lighting</span></div><div class="rcard"><video src="images/bts-halawa-3.mp4" poster="images/bts-halawa-3.jpg" muted loop playsinline autoplay preload="metadata" aria-label="Halawa Flowers behind the scenes, shoot 3"></video><span class="cap">Halawa Flowers · On Set</span></div><figure class="rcard" data-lb="bts"><img src="images/bts-clinic-camera.jpg" alt="Production camera during a client session" loading="lazy"><span class="cap">Behind the Camera</span></figure><figure class="rcard" data-lb="bts"><img src="images/bts-6.jpg" alt="The team filming a seated client session" loading="lazy"><span class="cap">The Team at Work</span></figure></div>
-      <div class="rail-bar"><div class="rprog"><i></i></div><div class="rnavs"><button class="rnav" data-dir="-1" aria-label="Previous"><svg viewBox="0 0 24 24"><path d="M15 18l-6-6 6-6"/></svg></button><button class="rnav" data-dir="1" aria-label="Next"><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></button></div></div>
-    </div>
-  </div>
-</section>
-
-<section class="designs light" id="designs">
-  <div class="wrap">
-    <div class="sec-head fi">
-      <div>
-        <p class="sec-idx">04 · Selected projects</p>
-        <h2 class="sec display"><span class="ln"><span>Designs &amp;</span></span><span class="ln"><span class="o">Projects</span></span></h2>
-      </div>
-      <p class="sec-note">Post designs, carousels and campaigns we made for our clients. Pick a client, swipe the posts, tap any one to see it large.</p>
-    </div>
-    <div class="tabs fi" role="tablist" aria-label="Clients">
-      <button class="tab" role="tab" id="tab-menna" aria-controls="p-menna" aria-selected="true">Dr. Menna Abdelhafez</button>
-      <button class="tab" role="tab" id="tab-farrag" aria-controls="p-farrag" aria-selected="false" tabindex="-1">Eng. Ahmed Farrag</button>
-      <button class="tab" role="tab" id="tab-halawa" aria-controls="p-halawa" aria-selected="false" tabindex="-1">Halawa Flowers</button>
-      <button class="tab" role="tab" id="tab-nubet" aria-controls="p-nubet" aria-selected="false" tabindex="-1">NUBET Candles</button>
-    </div>
-    <div class="fi">
-      <div class="panel on" id="p-menna" role="tabpanel" aria-labelledby="tab-menna">
-        <div class="panel-head"><h3>Dr. Menna Abdelhafez</h3><span class="tag">Plastic &amp; Aesthetic Surgery · Social Media Management</span><p>Monthly content plans, reel scripts and campaign designs for a plastic surgery page, photographed in our studio, published and reported every month.</p></div>
-        <div class="rail-wrap"><div class="rail">
-          <figure class="rcard w-w" style="aspect-ratio:2/1" data-lb="menna"><img src="images/menna-are-you-ready.jpg" alt="Dr. Menna Abdelhafez campaign design — Are you Ready" loading="lazy"><span class="cap">Campaign Design</span></figure>
-          <figure class="rcard w-p" data-lb="menna"><img src="images/menna-services-poster.jpg" alt="Dr. Menna Abdelhafez services poster — plastic and aesthetic surgeon" loading="lazy"><span class="cap">Services Poster</span></figure>
-          <figure class="rcard w-p" data-lb="menna"><img src="images/menna-name-portrait.jpg" alt="Dr. Menna Abdelhafez portrait design" loading="lazy"><span class="cap">Portrait Design</span></figure>
-          <figure class="rcard w-p" data-lb="menna"><img src="images/menna-seated-intro.jpg" alt="Dr. Menna Abdelhafez seated introduction design" loading="lazy"><span class="cap">Introduction Design</span></figure>
-          <figure class="rcard w-p" data-lb="menna"><img src="images/menna-expert-series.jpg" alt="The Expert Series carousel — opening slide" loading="lazy"><span class="cap">The Expert Series 01</span></figure>
-          <figure class="rcard w-p" data-lb="menna"><img src="images/menna-about-her.jpg" alt="About her carousel slide" loading="lazy"><span class="cap">The Expert Series 02</span></figure>
-          <figure class="rcard w-p" data-lb="menna"><img src="images/menna-specialties.jpg" alt="Her specialties carousel slide" loading="lazy"><span class="cap">The Expert Series 03</span></figure>
-          <figure class="rcard w-p" data-lb="menna"><img src="images/menna-shoot-composition.jpg" alt="Photoshoot composition from the studio session" loading="lazy"><span class="cap">Studio Composition</span></figure>
-        </div><div class="rail-bar"><div class="rprog"><i></i></div><div class="rnavs"><button class="rnav" data-dir="-1" aria-label="Previous"><svg viewBox="0 0 24 24"><path d="M15 18l-6-6 6-6"/></svg></button><button class="rnav" data-dir="1" aria-label="Next"><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></button></div></div></div>
-      </div>
-      <div class="panel" id="p-farrag" role="tabpanel" aria-labelledby="tab-farrag">
-        <div class="panel-head"><h3>Eng. Ahmed Farrag</h3><span class="tag">In Out Studio · Personal Brand Designs</span><p>A founder-led personal brand for the architect behind In Out Studio: founder portraits, campaign posts and brand statements in one design system.</p></div>
-        <div class="rail-wrap"><div class="rail">
-          <figure class="rcard w-p contain" data-lb="farrag"><img src="images/work-farag-1.jpg" alt="Ahmed Farrag — blue-lit founder portrait, Designing Spaces that Reflect You" loading="lazy"><span class="cap">Brand Campaign</span></figure>
-          <figure class="rcard w-p contain" data-lb="farrag"><img src="images/work-farag-2.jpg" alt="Ahmed Farrag — From Vision to Reality, beige suit portrait" loading="lazy"><span class="cap">Vision to Reality</span></figure>
-          <figure class="rcard w-p contain" data-lb="farrag"><img src="images/work-farag-3.jpg" alt="Ahmed Farrag — From Vision to Reality, dark portrait" loading="lazy"><span class="cap">Vision to Reality</span></figure>
-          <figure class="rcard w-p contain" data-lb="farrag"><img src="images/work-farag-4.jpg" alt="Ahmed Farrag — A Signature in Every Space" loading="lazy"><span class="cap">A Signature in Every Space</span></figure>
-          <figure class="rcard w-p contain" data-lb="farrag"><img src="images/work-farag-5.jpg" alt="Ahmed Farrag — black and white founder portrait" loading="lazy"><span class="cap">Founder &amp; CEO</span></figure>
-          <figure class="rcard w-p contain" data-lb="farrag"><img src="images/work-farag-6.jpg" alt="Ahmed Farrag — Spaces designed for a better tomorrow" loading="lazy"><span class="cap">A Better Tomorrow</span></figure>
-          <figure class="rcard w-p contain" data-lb="farrag"><img src="images/work-farag-7.jpg" alt="Ahmed Farrag — A Vision. A Signature." loading="lazy"><span class="cap">A Vision. A Signature.</span></figure>
-          <figure class="rcard w-p contain" data-lb="farrag"><img src="images/work-farag-8.jpg" alt="Ahmed Farrag — Architecture and interior design created for people" loading="lazy"><span class="cap">Created for People</span></figure>
-          <figure class="rcard w-p contain" data-lb="farrag"><img src="images/work-farag-9.jpg" alt="Ahmed Farrag — Design with Purpose, double-exposure portrait" loading="lazy"><span class="cap">Design with Purpose</span></figure>
-        </div><div class="rail-bar"><div class="rprog"><i></i></div><div class="rnavs"><button class="rnav" data-dir="-1" aria-label="Previous"><svg viewBox="0 0 24 24"><path d="M15 18l-6-6 6-6"/></svg></button><button class="rnav" data-dir="1" aria-label="Next"><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></button></div></div></div>
-        <a class="dlink" href="https://drive.google.com/drive/folders/1DqH-COUsjvvAJjcgBxJNyFRmbGbGfTTI" target="_blank" rel="noopener">See the full project on Drive ↗</a>
-      </div>
-      <div class="panel" id="p-halawa" role="tabpanel" aria-labelledby="tab-halawa">
-        <div class="panel-head"><h3>Halawa Flowers</h3><span class="tag">Florist · Post Designs</span><p>Posts designed for a florist's feed: gifting stories, seasonal boxes and bouquets, each one built to make the flowers the hero.</p></div>
-        <div class="rail-wrap"><div class="rail">
-          <figure class="rcard w-p" data-lb="halawa"><img src="images/halawa-post-1.jpg" alt="Halawa Flowers post — the branded purple box with calla lilies and pink roses" loading="lazy"><span class="cap">The Purple Box</span></figure>
-          <figure class="rcard w-p" data-lb="halawa"><img src="images/halawa-post-2.jpg" alt="Halawa Flowers post — a wrapped pink lily and rose bouquet in a garden" loading="lazy"><span class="cap">Lilies &amp; Roses</span></figure>
-          <figure class="rcard w-p" data-lb="halawa"><img src="images/halawa-post-3.jpg" alt="Halawa Flowers post — pink roses and a teddy bear in a car" loading="lazy"><span class="cap">Roses &amp; Teddy</span></figure>
-          <figure class="rcard w-p" data-lb="halawa"><img src="images/halawa-post-4.jpg" alt="Halawa Flowers post — a bouquet of pink roses held up in the sun" loading="lazy"><span class="cap">Pink Roses</span></figure>
-          <figure class="rcard w-p" data-lb="halawa"><img src="images/halawa-post-5.jpg" alt="Halawa Flowers post — a lily and rose bouquet at golden hour" loading="lazy"><span class="cap">Sunset Lilies</span></figure>
-          <figure class="rcard w-p" data-lb="halawa"><img src="images/halawa-post-6.jpg" alt="Halawa Flowers post — a pastel chrysanthemum bouquet in soft window light" loading="lazy"><span class="cap">Pastel Bouquet</span></figure>
-          <figure class="rcard w-p" data-lb="halawa"><img src="images/halawa-post-7.jpg" alt="Halawa Flowers post — a glass vase of lilies and carnations" loading="lazy"><span class="cap">Lily Vase</span></figure>
-          <figure class="rcard w-p" data-lb="halawa"><img src="images/halawa-post-8.jpg" alt="Halawa Flowers post — a pink birthday box with a teddy bear and red roses" loading="lazy"><span class="cap">Birthday Box</span></figure>
-          <figure class="rcard w-p" data-lb="halawa"><img src="images/halawa-post-9.jpg" alt="Halawa Flowers post — a tall glass vase of lilies and gypsophila" loading="lazy"><span class="cap">Tall Vase</span></figure>
-          <figure class="rcard w-p" data-lb="halawa"><img src="images/halawa-post-10.jpg" alt="Halawa Flowers post — a full pink and magenta bouquet" loading="lazy"><span class="cap">Market Bouquet</span></figure>
-        </div><div class="rail-bar"><div class="rprog"><i></i></div><div class="rnavs"><button class="rnav" data-dir="-1" aria-label="Previous"><svg viewBox="0 0 24 24"><path d="M15 18l-6-6 6-6"/></svg></button><button class="rnav" data-dir="1" aria-label="Next"><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></button></div></div></div>
-      </div>
-      <div class="panel" id="p-nubet" role="tabpanel" aria-labelledby="tab-nubet">
-        <div class="panel-head"><h3>NUBET</h3><span class="tag">Candles · Product Posts</span><p>Product posts for a hand-poured candle house in Cairo: studio shots, carousels and the Christmas drop, plus the online store we built for it.</p></div>
-        <div class="rail-wrap"><div class="rail">
-          <figure class="rcard w-p" data-lb="nubet"><img src="images/nubet-post-1.jpg" alt="NUBET Christmas carousel — clay candles styled for the holiday drop" loading="lazy"><span class="cap">Christmas Carousel</span></figure>
-          <figure class="rcard w-p" data-lb="nubet"><img src="images/nubet-post-2.jpg" alt="NUBET post — the collection in green and black clay" loading="lazy"><span class="cap">The Collection</span></figure>
-          <figure class="rcard w-p" data-lb="nubet"><img src="images/nubet-post-3.jpg" alt="NUBET post — a black clay candle with green styling" loading="lazy"><span class="cap">Black Clay</span></figure>
-          <figure class="rcard w-p" data-lb="nubet"><img src="images/nubet-post-4.jpg" alt="NUBET post — a grey clay candle with red styling" loading="lazy"><span class="cap">Grey Clay</span></figure>
-          <figure class="rcard w-p" data-lb="nubet"><img src="images/nubet-post-5.jpg" alt="NUBET post — a cinnamon candle styled with spice" loading="lazy"><span class="cap">Cinnamon</span></figure>
-          <figure class="rcard w-p" data-lb="nubet"><img src="images/nubet-post-6.jpg" alt="NUBET post — a candle styled with red roses" loading="lazy"><span class="cap">Roses &amp; Clay</span></figure>
-        </div><div class="rail-bar"><div class="rprog"><i></i></div><div class="rnavs"><button class="rnav" data-dir="-1" aria-label="Previous"><svg viewBox="0 0 24 24"><path d="M15 18l-6-6 6-6"/></svg></button><button class="rnav" data-dir="1" aria-label="Next"><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></button></div></div></div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<section class="plans light-2" id="plans">
-  <div class="wrap">
-    <div class="sec-head fi">
-      <div>
-        <p class="sec-idx">05 · The thinking first</p>
-        <h2 class="sec display"><span class="ln"><span>Plans, Scripts</span></span><span class="ln"><span class="o">&amp; Proposals</span></span></h2>
-      </div>
-      <p class="sec-note">Before any shoot there is a plan: a competitor study, the positioning, content pillars and a month-by-month calendar. Tap any page to read it large.</p>
-    </div>
-    <div class="bento stg">
-      <figure class="pcard" data-lb="plans"><div class="pi"><img src="images/work-mai-positioning.jpg" alt="Interior design brand: positioning, from portfolio to design authority" loading="lazy"></div><figcaption><b>Positioning</b><span>Interior Design</span></figcaption></figure>
-      <figure class="pcard" data-lb="plans"><div class="pi"><img src="images/work-mai-roadmap.jpg" alt="Three-month content roadmap: foundation, authority, conversion" loading="lazy"></div><figcaption><b>3-Month Roadmap</b><span>Interior Design</span></figcaption></figure>
-      <figure class="pcard" data-lb="plans"><div class="pi"><img src="images/work-halawa-study.jpg" alt="Halawa Flowers competitor comparison study" loading="lazy"></div><figcaption><b>Competitor Study</b><span>Florist</span></figcaption></figure>
-      <figure class="pcard" data-lb="plans"><div class="pi"><img src="images/work-halawa-concepts.jpg" alt="Halawa Flowers content concepts: gifting stories and flower craft" loading="lazy"></div><figcaption><b>Content Concepts</b><span>Florist</span></figcaption></figure>
-      <figure class="pcard" data-lb="plans"><div class="pi"><img src="images/work-lucin-pillars.jpg" alt="Aesthetic clinic: eight content pillars" loading="lazy"></div><figcaption><b>Content Pillars</b><span>Aesthetic Clinic</span></figcaption></figure>
-      <figure class="pcard" data-lb="plans"><div class="pi"><img src="images/work-lucin-plan.jpg" alt="Aesthetic clinic: proposed 30-day content plan" loading="lazy"></div><figcaption><b>30-Day Plan</b><span>Aesthetic Clinic</span></figcaption></figure>
-      <figure class="pcard" data-lb="plans"><div class="pi"><img src="images/work-mai-grid-1.jpg" alt="Month one feed-grid reference from a 24-piece content bank" loading="lazy"></div><figcaption><b>Month 01 Feed Grid</b><span>Interior Design</span></figcaption></figure>
-      <div class="pcard prop">
-        <div>
-          <h3>Every project starts<br>with a proposal</h3>
-          <p style="margin-top:16px">Before we start with a new brand, we study its page and its competitors, then write a proposal: where the page stands today, what we would change, and the plan and package to get there.</p>
-        </div>
-        <ul><li>Page audit</li><li>Competitor study</li><li>Content plan</li><li>Reel scripts</li><li>Monthly package</li></ul>
-      </div>
-    </div>
-    <div class="fprop">
-      <div class="fi">
-        <span class="tag">Featured proposal</span>
-        <h3>CLOZERA</h3>
-        <p>A fashion store with a working online shop. We audited its Instagram, TikTok, Facebook and website, then proposed a direction: a fashion brand first, six content formats to carry it, and the store changes in the order they pay back. All ten pages are here: tap one to read it.</p>
-        <ul><li>Digital presence audit</li><li>Six content formats</li><li>Store &amp; trust fixes</li><li>Next steps</li></ul>
-      </div>
-      <div class="rail-wrap fi"><div class="rail">
-          <figure class="rcard" data-lb="clozera"><img src="images/clozera-p01.jpg" alt="CLOZERA proposal by Lumexeda, page 1: Cover" loading="lazy"><span class="cap">01 · Cover</span></figure>
-          <figure class="rcard" data-lb="clozera"><img src="images/clozera-p02.jpg" alt="CLOZERA proposal by Lumexeda, page 2: Our Services" loading="lazy"><span class="cap">02 · Our Services</span></figure>
-          <figure class="rcard" data-lb="clozera"><img src="images/clozera-p03.jpg" alt="CLOZERA proposal by Lumexeda, page 3: Executive Summary" loading="lazy"><span class="cap">03 · Executive Summary</span></figure>
-          <figure class="rcard" data-lb="clozera"><img src="images/clozera-p04.jpg" alt="CLOZERA proposal by Lumexeda, page 4: Instagram &amp; TikTok" loading="lazy"><span class="cap">04 · Instagram &amp; TikTok</span></figure>
-          <figure class="rcard" data-lb="clozera"><img src="images/clozera-p05.jpg" alt="CLOZERA proposal by Lumexeda, page 5: Facebook" loading="lazy"><span class="cap">05 · Facebook</span></figure>
-          <figure class="rcard" data-lb="clozera"><img src="images/clozera-p06.jpg" alt="CLOZERA proposal by Lumexeda, page 6: Website Audit" loading="lazy"><span class="cap">06 · Website Audit</span></figure>
-          <figure class="rcard" data-lb="clozera"><img src="images/clozera-p07.jpg" alt="CLOZERA proposal by Lumexeda, page 7: Key Challenges" loading="lazy"><span class="cap">07 · Key Challenges</span></figure>
-          <figure class="rcard" data-lb="clozera"><img src="images/clozera-p08.jpg" alt="CLOZERA proposal by Lumexeda, page 8: Direction &amp; Six Formats" loading="lazy"><span class="cap">08 · Direction &amp; Six Formats</span></figure>
-          <figure class="rcard" data-lb="clozera"><img src="images/clozera-p09.jpg" alt="CLOZERA proposal by Lumexeda, page 9: Store Changes, in Order" loading="lazy"><span class="cap">09 · Store Changes, in Order</span></figure>
-          <figure class="rcard" data-lb="clozera"><img src="images/clozera-p10.jpg" alt="CLOZERA proposal by Lumexeda, page 10: Next Steps" loading="lazy"><span class="cap">10 · Next Steps</span></figure>
-      </div><div class="rail-bar"><div class="rprog"><i></i></div><div class="rnavs"><button class="rnav" data-dir="-1" aria-label="Previous"><svg viewBox="0 0 24 24"><path d="M15 18l-6-6 6-6"/></svg></button><button class="rnav" data-dir="1" aria-label="Next"><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></button></div></div></div>
-    </div>
-  </div>
-</section>
-
-<section class="services dark" id="services">
-  <div class="wrap">
-    <div class="sec-head fi">
-      <div>
-        <p class="sec-idx">06 · What we do</p>
-        <h2 class="sec display"><span class="ln"><span>Our</span></span><span class="ln"><span class="o">Services</span></span></h2>
-      </div>
-      <p class="sec-note">From the plan and the scripts to the shoot, the designs, publishing and the monthly report: one team owns your page end to end.</p>
-    </div>
-    <div class="svc-grid stg">
-      <div class="svc"><span class="num">01</span><svg viewBox="0 0 24 24"><rect x="2" y="6" width="13" height="12" rx="2"/><path d="M15 10l6-3v10l-6-3"/></svg><h3>Professional Production</h3><p>Full studio setup with professional cameras, lighting &amp; audio — shot and directed in-studio or on location.</p></div>
-      <div class="svc"><span class="num">02</span><svg viewBox="0 0 24 24"><path d="M12 19l7-7a4.95 4.95 0 10-7-7l-7 7 7 7z"/><path d="M9 8l6 6"/><circle cx="12" cy="12" r="1"/></svg><h3>Brand Identity</h3><p>Logo design, brand guidelines, visual identity and complete brand styling.</p></div>
-      <div class="svc"><span class="num">03</span><svg viewBox="0 0 24 24"><path d="M21 11.5a8.38 8.38 0 01-9 8.4 8.5 8.5 0 01-3.4-.7L3 21l1.8-4.6A8.4 8.4 0 1121 11.5z"/><path d="M8.5 10.5h.01M12 10.5h.01M15.5 10.5h.01"/></svg><h3>Social Media Management</h3><p>Complete page management to grow your brand and engage your audience.</p></div>
-      <div class="svc"><span class="num">04</span><svg viewBox="0 0 24 24"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 013 3L7 19l-4 1 1-4L16.5 3.5z"/></svg><h3>Social Media Designs</h3><p>Eye-catching, on-brand designs for posts, stories, ads and more.</p></div>
-      <div class="svc"><span class="num">05</span><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg><h3>Content Strategy</h3><p>Data-driven content plans tailored to your goals and audience.</p></div>
-      <div class="svc"><span class="num">06</span><svg viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="2.2"/><path d="M7 2v20M17 2v20M2 12h20M2 7h5M2 17h5M17 17h5M17 7h5"/></svg><h3>Reels &amp; Short-Form Videos</h3><p>Creative reels, trending edits and storytelling videos that drive reach and results.</p></div>
-      <div class="svc"><span class="num">07</span><svg viewBox="0 0 24 24"><path d="M9 18h6M10 22h4"/><path d="M12 2a7 7 0 00-4 12.7c.6.5 1 1.3 1 2.1V17h6v-.2c0-.8.4-1.6 1-2.1A7 7 0 0012 2z"/></svg><h3>Creative Concepts</h3><p>Fresh ideas, content angles and campaign concepts that make your brand stand out.</p></div>
-      <div class="svc"><span class="num">08</span><svg viewBox="0 0 24 24"><path d="M3 3v18h18"/><path d="M7 14l4-4 4 3 5-6"/></svg><h3>Analytics &amp; Reporting</h3><p>Performance tracking, insights and monthly reports to measure growth and optimize results.</p></div>
-      <div class="svc"><span class="num">09</span><svg viewBox="0 0 24 24"><path d="M4 4h16v12H8l-4 4V4z"/><path d="M8 9h8M8 12h5"/></svg><h3>Copywriting &amp; Scripts</h3><p>Captions, reel scripts and page copy written in your brand's voice, in Arabic or English.</p></div>
-      <div class="svc"><span class="num">10</span><svg viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="15" rx="2"/><path d="M2 8h20M6 6h.01M9 6h.01M8 13l-2 2 2 2M16 13l2 2-2 2"/></svg><h3>Websites &amp; Digital Products</h3><p>Websites, online stores and portfolios, designed, built and launched by our technical team.</p></div>
-    </div>
-    <div class="process fi" aria-label="How we work">
-      <h3>How We Work</h3>
-      <ol class="steps">
-        <li><span>01</span><h4>Plan</h4><p>Study your market and competitors, then set the strategy, content pillars and monthly plan.</p></li>
-        <li><span>02</span><h4>Create</h4><p>Write the ideas and scripts, shoot and direct in our studio or on location, then edit and design.</p></li>
-        <li><span>03</span><h4>Publish</h4><p>Post on a steady rhythm across your platforms and manage the page day to day.</p></li>
-        <li><span>04</span><h4>Report</h4><p>Track performance and send a monthly report with what worked and what comes next.</p></li>
-      </ol>
-    </div>
-    <div class="goals stg" aria-label="What we help you reach"><span>Brand Awareness</span><span>More Leads</span><span>More Sales</span><span>Brand Identity</span><span>Engagement</span><span>Reels That Travel</span></div>
-  </div>
-</section>
-
 <section class="websites light" id="websites">
   <div class="wrap">
     <div class="sec-head fi">
       <div>
-        <p class="sec-idx">07 · Technical</p>
+        <p class="sec-idx">02 · Technical</p>
         <h2 class="sec display"><span class="ln"><span>Websites &amp;</span></span><span class="ln"><span class="o">Online Stores</span></span></h2>
       </div>
       <p class="sec-note">Lumexeda builds too. We design, code and launch websites and online stores, from the first sketch to the live link.</p>
@@ -915,24 +759,163 @@ a:focus-visible,button:focus-visible,[tabindex]:focus-visible{outline:2px solid 
   </div>
 </section>
 
-<section class="about dark" id="about">
-  <div class="about-bg" aria-hidden="true"></div>
+<section class="designs light-2" id="designs">
   <div class="wrap">
-    <div class="about-in fi">
-      <p class="sec-idx">08 · Who we are</p>
-      <h2 class="sec display"><span class="ln"><span>About</span></span><span class="ln"><span class="o">Us</span> <span class="ast">✳</span></span></h2>
-      <p class="about-lead">Lumexeda is a marketing company and media production house. We take your brand from A to Z: branding, copywriting and ideas, content shooting and directing, publishing, then follow-up and analytics. One team, responsible for the whole journey.</p>
-      <p class="about-sub">No face behind the brand: the whole studio stands behind your project. The face up front? That's our character's job, in every mood and every mode, always on brand.</p>
-      <div class="claim"><span class="box">✳</span> One partner. All solutions.</div>
+    <div class="sec-head fi">
+      <div>
+        <p class="sec-idx">03 · Selected projects</p>
+        <h2 class="sec display"><span class="ln"><span>Designs &amp;</span></span><span class="ln"><span class="o">Projects</span></span></h2>
+      </div>
+      <p class="sec-note">Every photoshoot happens here, in our own studio. Then we turn the photos into post designs and carousels in each brand's own style. Pick a client and tap any post to see it large.</p>
+    </div>
+    <div class="flow fi" aria-label="From shoot to post"><span><b>01</b>Photoshoot in our studio</span><i aria-hidden="true"></i><span><b>02</b>Post designs</span><i aria-hidden="true"></i><span><b>03</b>Carousels &amp; campaigns</span></div>
+    <div class="tabs fi" role="tablist" aria-label="Clients">
+      <button class="tab" role="tab" id="tab-menna" aria-controls="p-menna" aria-selected="true">Dr. Menna Abdelhafez</button>
+      <button class="tab" role="tab" id="tab-farrag" aria-controls="p-farrag" aria-selected="false" tabindex="-1">Eng. Ahmed Farrag</button>
+      <button class="tab" role="tab" id="tab-halawa" aria-controls="p-halawa" aria-selected="false" tabindex="-1">Halawa Flowers</button>
+      <button class="tab" role="tab" id="tab-nubet" aria-controls="p-nubet" aria-selected="false" tabindex="-1">NUBET Candles</button>
+    </div>
+    <div class="fi">
+      <div class="panel on" id="p-menna" role="tabpanel" aria-labelledby="tab-menna">
+        <div class="panel-head"><h3>Dr. Menna Abdelhafez</h3><span class="tag">Plastic &amp; Aesthetic Surgery · Social Media Management</span><p>Monthly content plans, reel scripts and campaign designs for a plastic surgery page, photographed in our studio, published and reported every month.</p></div>
+        <div class="rail-wrap"><div class="rail">
+          <figure class="rcard w-w" style="aspect-ratio:2/1" data-lb="menna"><img src="images/menna-are-you-ready.jpg" alt="Dr. Menna Abdelhafez campaign design — Are you Ready" loading="lazy"><span class="cap">Campaign Design</span></figure>
+          <figure class="rcard w-p" data-lb="menna"><img src="images/menna-services-poster.jpg" alt="Dr. Menna Abdelhafez services poster — plastic and aesthetic surgeon" loading="lazy"><span class="cap">Services Poster</span></figure>
+          <figure class="rcard w-p" data-lb="menna"><img src="images/menna-name-portrait.jpg" alt="Dr. Menna Abdelhafez portrait design" loading="lazy"><span class="cap">Portrait Design</span></figure>
+          <figure class="rcard w-p" data-lb="menna"><img src="images/menna-seated-intro.jpg" alt="Dr. Menna Abdelhafez seated introduction design" loading="lazy"><span class="cap">Introduction Design</span></figure>
+          <figure class="rcard w-p" data-lb="menna"><img src="images/menna-expert-series.jpg" alt="The Expert Series carousel — opening slide" loading="lazy"><span class="cap">The Expert Series 01</span></figure>
+          <figure class="rcard w-p" data-lb="menna"><img src="images/menna-about-her.jpg" alt="About her carousel slide" loading="lazy"><span class="cap">The Expert Series 02</span></figure>
+          <figure class="rcard w-p" data-lb="menna"><img src="images/menna-specialties.jpg" alt="Her specialties carousel slide" loading="lazy"><span class="cap">The Expert Series 03</span></figure>
+          <figure class="rcard w-p" data-lb="menna"><img src="images/menna-shoot-composition.jpg" alt="Photoshoot composition from the studio session" loading="lazy"><span class="cap">Studio Composition</span></figure>
+        </div><div class="rail-bar"><div class="rprog"><i></i></div><div class="rnavs"><button class="rnav" data-dir="-1" aria-label="Previous"><svg viewBox="0 0 24 24"><path d="M15 18l-6-6 6-6"/></svg></button><button class="rnav" data-dir="1" aria-label="Next"><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></button></div></div></div>
+      </div>
+      <div class="panel" id="p-farrag" role="tabpanel" aria-labelledby="tab-farrag">
+        <div class="panel-head"><h3>Eng. Ahmed Farrag</h3><span class="tag">In Out Studio · Personal Brand Designs</span><p>A founder-led personal brand for the architect behind In Out Studio: founder portraits, campaign posts and brand statements in one design system.</p></div>
+        <div class="rail-wrap"><div class="rail">
+          <figure class="rcard w-p contain" data-lb="farrag"><img src="images/work-farag-1.jpg" alt="Ahmed Farrag — blue-lit founder portrait, Designing Spaces that Reflect You" loading="lazy"><span class="cap">Brand Campaign</span></figure>
+          <figure class="rcard w-p contain" data-lb="farrag"><img src="images/work-farag-2.jpg" alt="Ahmed Farrag — From Vision to Reality, beige suit portrait" loading="lazy"><span class="cap">Vision to Reality</span></figure>
+          <figure class="rcard w-p contain" data-lb="farrag"><img src="images/work-farag-3.jpg" alt="Ahmed Farrag — From Vision to Reality, dark portrait" loading="lazy"><span class="cap">Vision to Reality</span></figure>
+          <figure class="rcard w-p contain" data-lb="farrag"><img src="images/work-farag-4.jpg" alt="Ahmed Farrag — A Signature in Every Space" loading="lazy"><span class="cap">A Signature in Every Space</span></figure>
+          <figure class="rcard w-p contain" data-lb="farrag"><img src="images/work-farag-5.jpg" alt="Ahmed Farrag — black and white founder portrait" loading="lazy"><span class="cap">Founder &amp; CEO</span></figure>
+          <figure class="rcard w-p contain" data-lb="farrag"><img src="images/work-farag-6.jpg" alt="Ahmed Farrag — Spaces designed for a better tomorrow" loading="lazy"><span class="cap">A Better Tomorrow</span></figure>
+          <figure class="rcard w-p contain" data-lb="farrag"><img src="images/work-farag-7.jpg" alt="Ahmed Farrag — A Vision. A Signature." loading="lazy"><span class="cap">A Vision. A Signature.</span></figure>
+          <figure class="rcard w-p contain" data-lb="farrag"><img src="images/work-farag-8.jpg" alt="Ahmed Farrag — Architecture and interior design created for people" loading="lazy"><span class="cap">Created for People</span></figure>
+          <figure class="rcard w-p contain" data-lb="farrag"><img src="images/work-farag-9.jpg" alt="Ahmed Farrag — Design with Purpose, double-exposure portrait" loading="lazy"><span class="cap">Design with Purpose</span></figure>
+        </div><div class="rail-bar"><div class="rprog"><i></i></div><div class="rnavs"><button class="rnav" data-dir="-1" aria-label="Previous"><svg viewBox="0 0 24 24"><path d="M15 18l-6-6 6-6"/></svg></button><button class="rnav" data-dir="1" aria-label="Next"><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></button></div></div></div>
+        <a class="dlink" href="https://drive.google.com/drive/folders/1DqH-COUsjvvAJjcgBxJNyFRmbGbGfTTI" target="_blank" rel="noopener">See the full project on Drive ↗</a>
+      </div>
+      <div class="panel" id="p-halawa" role="tabpanel" aria-labelledby="tab-halawa">
+        <div class="panel-head"><h3>Halawa Flowers</h3><span class="tag">Florist · Post Designs</span><p>Posts designed for a florist's feed: gifting stories, seasonal boxes and bouquets, each one built to make the flowers the hero.</p></div>
+        <div class="rail-wrap"><div class="rail">
+          <figure class="rcard w-p" data-lb="halawa"><img src="images/halawa-post-1.jpg" alt="Halawa Flowers post — the branded purple box with calla lilies and pink roses" loading="lazy"><span class="cap">The Purple Box</span></figure>
+          <figure class="rcard w-p" data-lb="halawa"><img src="images/halawa-post-2.jpg" alt="Halawa Flowers post — a wrapped pink lily and rose bouquet in a garden" loading="lazy"><span class="cap">Lilies &amp; Roses</span></figure>
+          <figure class="rcard w-p" data-lb="halawa"><img src="images/halawa-post-3.jpg" alt="Halawa Flowers post — pink roses and a teddy bear in a car" loading="lazy"><span class="cap">Roses &amp; Teddy</span></figure>
+          <figure class="rcard w-p" data-lb="halawa"><img src="images/halawa-post-4.jpg" alt="Halawa Flowers post — a bouquet of pink roses held up in the sun" loading="lazy"><span class="cap">Pink Roses</span></figure>
+          <figure class="rcard w-p" data-lb="halawa"><img src="images/halawa-post-5.jpg" alt="Halawa Flowers post — a lily and rose bouquet at golden hour" loading="lazy"><span class="cap">Sunset Lilies</span></figure>
+          <figure class="rcard w-p" data-lb="halawa"><img src="images/halawa-post-6.jpg" alt="Halawa Flowers post — a pastel chrysanthemum bouquet in soft window light" loading="lazy"><span class="cap">Pastel Bouquet</span></figure>
+          <figure class="rcard w-p" data-lb="halawa"><img src="images/halawa-post-7.jpg" alt="Halawa Flowers post — a glass vase of lilies and carnations" loading="lazy"><span class="cap">Lily Vase</span></figure>
+          <figure class="rcard w-p" data-lb="halawa"><img src="images/halawa-post-8.jpg" alt="Halawa Flowers post — a pink birthday box with a teddy bear and red roses" loading="lazy"><span class="cap">Birthday Box</span></figure>
+          <figure class="rcard w-p" data-lb="halawa"><img src="images/halawa-post-9.jpg" alt="Halawa Flowers post — a tall glass vase of lilies and gypsophila" loading="lazy"><span class="cap">Tall Vase</span></figure>
+          <figure class="rcard w-p" data-lb="halawa"><img src="images/halawa-post-10.jpg" alt="Halawa Flowers post — a full pink and magenta bouquet" loading="lazy"><span class="cap">Market Bouquet</span></figure>
+        </div><div class="rail-bar"><div class="rprog"><i></i></div><div class="rnavs"><button class="rnav" data-dir="-1" aria-label="Previous"><svg viewBox="0 0 24 24"><path d="M15 18l-6-6 6-6"/></svg></button><button class="rnav" data-dir="1" aria-label="Next"><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></button></div></div></div>
+      </div>
+      <div class="panel" id="p-nubet" role="tabpanel" aria-labelledby="tab-nubet">
+        <div class="panel-head"><h3>NUBET</h3><span class="tag">Candles · Product Posts</span><p>Product posts for a hand-poured candle house in Cairo: studio shots, carousels and the Christmas drop, plus the online store we built for it.</p></div>
+        <div class="rail-wrap"><div class="rail">
+          <figure class="rcard w-p" data-lb="nubet"><img src="images/nubet-post-1.jpg" alt="NUBET Christmas carousel — clay candles styled for the holiday drop" loading="lazy"><span class="cap">Christmas Carousel</span></figure>
+          <figure class="rcard w-p" data-lb="nubet"><img src="images/nubet-post-2.jpg" alt="NUBET post — the collection in green and black clay" loading="lazy"><span class="cap">The Collection</span></figure>
+          <figure class="rcard w-p" data-lb="nubet"><img src="images/nubet-post-3.jpg" alt="NUBET post — a black clay candle with green styling" loading="lazy"><span class="cap">Black Clay</span></figure>
+          <figure class="rcard w-p" data-lb="nubet"><img src="images/nubet-post-4.jpg" alt="NUBET post — a grey clay candle with red styling" loading="lazy"><span class="cap">Grey Clay</span></figure>
+          <figure class="rcard w-p" data-lb="nubet"><img src="images/nubet-post-5.jpg" alt="NUBET post — a cinnamon candle styled with spice" loading="lazy"><span class="cap">Cinnamon</span></figure>
+          <figure class="rcard w-p" data-lb="nubet"><img src="images/nubet-post-6.jpg" alt="NUBET post — a candle styled with red roses" loading="lazy"><span class="cap">Roses &amp; Clay</span></figure>
+        </div><div class="rail-bar"><div class="rprog"><i></i></div><div class="rnavs"><button class="rnav" data-dir="-1" aria-label="Previous"><svg viewBox="0 0 24 24"><path d="M15 18l-6-6 6-6"/></svg></button><button class="rnav" data-dir="1" aria-label="Next"><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></button></div></div></div>
+      </div>
     </div>
   </div>
 </section>
 
-<section class="results" id="results">
+<section class="studio light" id="studio">
+  <div class="wrap">
+    <div class="studio-intro fi">
+      <div class="sec-head" style="margin:0;display:block">
+        <p class="sec-idx">04 · The space</p>
+        <h2 class="sec display"><span class="ln"><span>The</span></span><span class="ln"><span class="o">Studio</span></span></h2>
+      </div>
+      <div>
+        <p>A fully equipped shooting space with a white cyclorama, professional lighting and ten ready-made sets, built for product shoots, reels and campaigns. Available for client productions and studio bookings.</p>
+        <div class="feats"><span>White Cyclorama</span><span>Pro Lighting</span><span>10 Ready Sets</span><span>On-Location Too</span></div>
+        <a class="dlink" href="https://maps.app.goo.gl/dqaSqiDkCaVaj1jt9" target="_blank" rel="noopener">Visit the Studio ↗</a>
+      </div>
+    </div>
+    <div class="location-showcase fi" id="location-showcase" role="region" aria-label="Studio sets carousel" aria-roledescription="carousel">
+      <div class="location-head"><span>Location Setups</span><b>Ten sets. Your next scene.</b></div>
+      <div class="location-stage"><div class="location-ring">
+        <figure class="location-card is-active" style="--i:0" data-title="Brick Wall Desk"><img src="images/loc-01.jpg" alt="Lumexeda studio set: Desk set against a sunlit white brick wall with a plant and framed art" loading="eager"><figcaption>Brick Wall Desk</figcaption></figure>
+        <figure class="location-card" style="--i:1" data-title="Curtain Office"><img src="images/loc-02.jpg" alt="Lumexeda studio set: Office desk and chair in front of a dark curtain with window light" loading="eager"><figcaption>Curtain Office</figcaption></figure>
+        <figure class="location-card" style="--i:2" data-title="Conversation Set"><img src="images/loc-03.jpg" alt="Lumexeda studio set: Two beige armchairs facing each other with a floor lamp" loading="eager"><figcaption>Conversation Set</figcaption></figure>
+        <figure class="location-card" style="--i:3" data-title="Armchair &amp; Sunflowers"><img src="images/loc-04.jpg" alt="Lumexeda studio set: Tufted beige armchair with sunflowers and a plant by a cream curtain" loading="lazy"><figcaption>Armchair &amp; Sunflowers</figcaption></figure>
+        <figure class="location-card" style="--i:4" data-title="Lamp Desk"><img src="images/loc-05.jpg" alt="Lumexeda studio set: Desk set with a tripod floor lamp and framed art in warm light" loading="lazy"><figcaption>Lamp Desk</figcaption></figure>
+        <figure class="location-card" style="--i:5" data-title="Lounge Corner"><img src="images/loc-06.jpg" alt="Lumexeda studio set: Tufted armchair with cushions and a floor lamp by a curtain" loading="lazy"><figcaption>Lounge Corner</figcaption></figure>
+        <figure class="location-card" style="--i:6" data-title="Wood-Slat Office"><img src="images/loc-07.jpg" alt="Lumexeda studio set: Desk set on a wood-slat wall with a floral painting and a lamp" loading="lazy"><figcaption>Wood-Slat Office</figcaption></figure>
+        <figure class="location-card" style="--i:7" data-title="Brown Armchair"><img src="images/loc-08.jpg" alt="Lumexeda studio set: Brown tufted armchair against a sunlit brick wall" loading="lazy"><figcaption>Brown Armchair</figcaption></figure>
+        <figure class="location-card" style="--i:8" data-title="The Sofa Set"><img src="images/loc-09.jpg" alt="Lumexeda studio set: Sofa with cushions and a fur ottoman against a brick wall" loading="lazy"><figcaption>The Sofa Set</figcaption></figure>
+        <figure class="location-card" style="--i:9" data-title="Wood-Slat Corner"><img src="images/loc-10.jpg" alt="Lumexeda studio set: Accent chair on a wood-slat wall with sunflowers and a palm" loading="lazy"><figcaption>Wood-Slat Corner</figcaption></figure>
+      </div></div>
+      <div class="location-controls"><button type="button" class="location-prev" aria-label="Previous studio set">←</button><div class="location-status"><span class="location-count">01 / 10</span><p class="location-title">Brick Wall Desk</p></div><button type="button" class="location-next" aria-label="Next studio set">→</button><button type="button" class="location-pause" aria-label="Pause studio carousel">Ⅱ</button></div>
+      <p class="location-hint">Turns on its own · Swipe or use the arrows</p>
+    </div>
+  </div>
+</section>
+
+<section class="bts dark" id="bts">
   <div class="wrap">
     <div class="sec-head fi">
       <div>
-        <p class="sec-idx">09 · Organic growth</p>
+        <p class="sec-idx">05 · On set</p>
+        <h2 class="sec display"><span class="ln"><span>Behind</span></span><span class="ln"><span class="o">the Scenes</span></span></h2>
+      </div>
+      <p class="sec-note">How a shoot day looks with us: lighting, framing and directing, in the studio and on location.</p>
+    </div>
+    <div class="rail-wrap fi">
+      <div class="rail"><figure class="rcard" data-lb="bts"><img src="images/bts-camera-seated.jpg" alt="Camera framing a seated portrait session" loading="lazy"><span class="cap">On the Cyclorama</span></figure><div class="rcard"><video src="images/bts-halawa-1.mp4" poster="images/bts-halawa-1.jpg" muted loop playsinline autoplay preload="metadata" aria-label="Halawa Flowers behind the scenes, shoot 1"></video><span class="cap">Halawa Flowers · On Set</span></div><figure class="rcard" data-lb="bts"><img src="images/bts-clinic-desk.jpg" alt="Camera setup for a clinic desk interview" loading="lazy"><span class="cap">Clinic Content</span></figure><div class="rcard"><video src="images/studio-cyclorama-white.mp4" muted loop playsinline autoplay preload="metadata" aria-label="Shooting on the white cyclorama"></video><span class="cap">The Cyclorama</span></div><div class="rcard"><video src="images/bts-nubet.mp4" poster="images/bts-nubet.jpg" muted loop playsinline autoplay preload="metadata" aria-label="NUBET candles being shot on the studio cyclorama"></video><span class="cap">NUBET · On Set</span></div><figure class="rcard" data-lb="bts"><img src="images/bts-office-wide.jpg" alt="Wide view of an office interview production" loading="lazy"><span class="cap">Office Interview</span></figure><figure class="rcard" data-lb="bts"><img src="images/bts-monitor-standing.jpg" alt="Camera monitor framing a standing portrait" loading="lazy"><span class="cap">On Monitor</span></figure><div class="rcard"><video src="images/bts-halawa-2.mp4" poster="images/bts-halawa-2.jpg" muted loop playsinline autoplay preload="metadata" aria-label="Halawa Flowers behind the scenes, shoot 2"></video><span class="cap">Halawa Flowers · On Set</span></div><figure class="rcard" data-lb="bts"><img src="images/bts-clinic-filming.jpg" alt="Filming a treatment demonstration at the clinic" loading="lazy"><span class="cap">On Location</span></figure><div class="rcard"><video src="images/studio-blue-setup.mp4" muted loop playsinline autoplay preload="metadata" aria-label="Creative blue-light studio setup"></video><span class="cap">Creative Lighting</span></div><div class="rcard"><video src="images/bts-halawa-3.mp4" poster="images/bts-halawa-3.jpg" muted loop playsinline autoplay preload="metadata" aria-label="Halawa Flowers behind the scenes, shoot 3"></video><span class="cap">Halawa Flowers · On Set</span></div><figure class="rcard" data-lb="bts"><img src="images/bts-clinic-camera.jpg" alt="Production camera during a client session" loading="lazy"><span class="cap">Behind the Camera</span></figure><figure class="rcard" data-lb="bts"><img src="images/bts-6.jpg" alt="The team filming a seated client session" loading="lazy"><span class="cap">The Team at Work</span></figure></div>
+      <div class="rail-bar"><div class="rprog"><i></i></div><div class="rnavs"><button class="rnav" data-dir="-1" aria-label="Previous"><svg viewBox="0 0 24 24"><path d="M15 18l-6-6 6-6"/></svg></button><button class="rnav" data-dir="1" aria-label="Next"><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></button></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="plans light-2" id="plans">
+  <div class="wrap">
+    <div class="sec-head fi">
+      <div>
+        <p class="sec-idx">06 · The thinking first</p>
+        <h2 class="sec display"><span class="ln"><span>Plans, Scripts</span></span><span class="ln"><span class="o">&amp; Proposals</span></span></h2>
+      </div>
+      <p class="sec-note">Before any shoot there is a plan: a competitor study, the positioning, content pillars and a month-by-month calendar. Tap any page to read it large.</p>
+    </div>
+    <div class="bento stg">
+      <figure class="pcard" data-lb="plans"><div class="pi"><img src="images/clozera-p01.jpg" alt="Cover of the CLOZERA digital presence audit, strategy and growth proposal by Lumexeda" loading="lazy" style="object-position:center 48%"></div><figcaption><b>CLOZERA Proposal</b><span>Fashion Store</span></figcaption></figure>
+      <figure class="pcard" data-lb="plans"><div class="pi"><img src="images/work-mai-positioning.jpg" alt="Interior design brand: positioning, from portfolio to design authority" loading="lazy"></div><figcaption><b>Positioning</b><span>Interior Design</span></figcaption></figure>
+      <figure class="pcard" data-lb="plans"><div class="pi"><img src="images/work-mai-roadmap.jpg" alt="Three-month content roadmap: foundation, authority, conversion" loading="lazy"></div><figcaption><b>3-Month Roadmap</b><span>Interior Design</span></figcaption></figure>
+      <figure class="pcard" data-lb="plans"><div class="pi"><img src="images/work-halawa-study.jpg" alt="Halawa Flowers competitor comparison study" loading="lazy"></div><figcaption><b>Competitor Study</b><span>Florist</span></figcaption></figure>
+      <figure class="pcard" data-lb="plans"><div class="pi"><img src="images/work-halawa-concepts.jpg" alt="Halawa Flowers content concepts: gifting stories and flower craft" loading="lazy"></div><figcaption><b>Content Concepts</b><span>Florist</span></figcaption></figure>
+      <figure class="pcard" data-lb="plans"><div class="pi"><img src="images/work-lucin-pillars.jpg" alt="Aesthetic clinic: eight content pillars" loading="lazy"></div><figcaption><b>Content Pillars</b><span>Aesthetic Clinic</span></figcaption></figure>
+      <figure class="pcard" data-lb="plans"><div class="pi"><img src="images/work-lucin-plan.jpg" alt="Aesthetic clinic: proposed 30-day content plan" loading="lazy"></div><figcaption><b>30-Day Plan</b><span>Aesthetic Clinic</span></figcaption></figure>
+      <div class="pcard prop">
+        <div>
+          <h3>Every project starts<br>with a proposal</h3>
+          <p style="margin-top:16px">Before we start with a new brand, we study its page and its competitors, then write a proposal: where the page stands today, what we would change, and the plan and package to get there.</p>
+        </div>
+        <ul><li>Page audit</li><li>Competitor study</li><li>Content plan</li><li>Reel scripts</li><li>Monthly package</li></ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="results light" id="results">
+  <div class="wrap">
+    <div class="sec-head fi">
+      <div>
+        <p class="sec-idx">07 · Organic growth</p>
         <h2 class="sec display"><span class="ln"><span>Results</span></span><span class="ln"><span class="o">That Speak</span></span></h2>
       </div>
       <p class="sec-note">Growth is tracked and reported to each client every month. The figures stay in their reports, not on this page.</p>
@@ -942,6 +925,54 @@ a:focus-visible,button:focus-visible,[tabindex]:focus-visible{outline:2px solid 
       <p>We don't push ad budgets. Strategy, content and consistency do the work, bringing our clients leads, orders and growth organically instead of spending on advertising.</p>
     </div>
     <p class="reach-lead fi">What moves an account is consistency, not spikes: a regular publishing rhythm, a plan behind every post, and organic reach that builds month after month.</p>
+  </div>
+</section>
+
+<section class="services dark" id="services">
+  <div class="wrap">
+    <div class="sec-head fi">
+      <div>
+        <p class="sec-idx">08 · What we do</p>
+        <h2 class="sec display"><span class="ln"><span>Our</span></span><span class="ln"><span class="o">Services</span></span></h2>
+      </div>
+      <p class="sec-note">From the plan and the scripts to the shoot, the designs, publishing and the monthly report: one team owns your page end to end.</p>
+    </div>
+    <div class="svc-list">
+      <div class="srow" tabindex="0" data-img="images/bts-camera-seated.jpg"><span class="sn">01</span><h3>Professional Production</h3><p>Full studio setup with professional cameras, lighting &amp; audio, shot and directed in-studio or on location.</p><img class="sthumb" src="images/bts-camera-seated.jpg" alt="" loading="lazy"><span class="sar" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 17L17 7M8 7h9v9"/></svg></span></div>
+      <div class="srow" tabindex="0" data-img="images/work-farag-moodboard-light.jpg"><span class="sn">02</span><h3>Brand Identity</h3><p>Logo design, brand guidelines, visual identity and complete brand styling.</p><img class="sthumb" src="images/work-farag-moodboard-light.jpg" alt="" loading="lazy"><span class="sar" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 17L17 7M8 7h9v9"/></svg></span></div>
+      <div class="srow" tabindex="0" data-img="images/work-mai-grid-1.jpg"><span class="sn">03</span><h3>Social Media Management</h3><p>Complete page management to grow your brand and engage your audience.</p><img class="sthumb" src="images/work-mai-grid-1.jpg" alt="" loading="lazy"><span class="sar" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 17L17 7M8 7h9v9"/></svg></span></div>
+      <div class="srow" tabindex="0" data-img="images/halawa-post-1.jpg"><span class="sn">04</span><h3>Social Media Designs</h3><p>Eye-catching, on-brand designs for posts, stories, ads and more.</p><img class="sthumb" src="images/halawa-post-1.jpg" alt="" loading="lazy"><span class="sar" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 17L17 7M8 7h9v9"/></svg></span></div>
+      <div class="srow" tabindex="0" data-img="images/work-mai-roadmap.jpg"><span class="sn">05</span><h3>Content Strategy</h3><p>Data-driven content plans tailored to your goals and audience.</p><img class="sthumb" src="images/work-mai-roadmap.jpg" alt="" loading="lazy"><span class="sar" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 17L17 7M8 7h9v9"/></svg></span></div>
+      <div class="srow" tabindex="0" data-img="images/reels/reel-17-nubet-collection.jpg"><span class="sn">06</span><h3>Reels &amp; Short-Form Videos</h3><p>Creative reels, trending edits and storytelling videos that drive reach and results.</p><img class="sthumb" src="images/reels/reel-17-nubet-collection.jpg" alt="" loading="lazy"><span class="sar" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 17L17 7M8 7h9v9"/></svg></span></div>
+      <div class="srow" tabindex="0" data-img="images/work-halawa-concepts.jpg"><span class="sn">07</span><h3>Creative Concepts</h3><p>Fresh ideas, content angles and campaign concepts that make your brand stand out.</p><img class="sthumb" src="images/work-halawa-concepts.jpg" alt="" loading="lazy"><span class="sar" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 17L17 7M8 7h9v9"/></svg></span></div>
+      <div class="srow" tabindex="0" data-img="images/char-scene-presenting.jpg"><span class="sn">08</span><h3>Analytics &amp; Reporting</h3><p>Performance tracking, insights and monthly reports to measure growth and optimize results.</p><img class="sthumb" src="images/char-scene-presenting.jpg" alt="" loading="lazy"><span class="sar" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 17L17 7M8 7h9v9"/></svg></span></div>
+      <div class="srow" tabindex="0" data-img="images/char-face-thinking.jpg"><span class="sn">09</span><h3>Copywriting &amp; Scripts</h3><p>Captions, reel scripts and page copy written in your brand's voice, in Arabic or English.</p><img class="sthumb" src="images/char-face-thinking.jpg" alt="" loading="lazy"><span class="sar" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 17L17 7M8 7h9v9"/></svg></span></div>
+      <div class="srow" tabindex="0" data-img="images/tech-nubet.jpg"><span class="sn">10</span><h3>Websites &amp; Digital Products</h3><p>Websites, online stores and portfolios, designed, built and launched by our technical team.</p><img class="sthumb" src="images/tech-nubet.jpg" alt="" loading="lazy"><span class="sar" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 17L17 7M8 7h9v9"/></svg></span></div>
+    </div>
+    <div class="svc-preview" aria-hidden="true"><img alt=""></div>
+    <div class="process fi" aria-label="How we work">
+      <h3>How We Work</h3>
+      <ol class="steps">
+        <li><span>01</span><h4>Plan</h4><p>Study your market and competitors, then set the strategy, content pillars and monthly plan.</p></li>
+        <li><span>02</span><h4>Create</h4><p>Write the ideas and scripts, shoot and direct in our studio or on location, then edit and design.</p></li>
+        <li><span>03</span><h4>Publish</h4><p>Post on a steady rhythm across your platforms and manage the page day to day.</p></li>
+        <li><span>04</span><h4>Report</h4><p>Track performance and send a monthly report with what worked and what comes next.</p></li>
+      </ol>
+    </div>
+    <div class="goals stg" aria-label="What we help you reach"><span>Brand Awareness</span><span>More Leads</span><span>More Sales</span><span>Brand Identity</span><span>Engagement</span><span>Reels That Travel</span></div>
+  </div>
+</section>
+
+<section class="about dark" id="about">
+  <div class="about-bg" aria-hidden="true"></div>
+  <div class="wrap">
+    <div class="about-in fi">
+      <p class="sec-idx">09 · Who we are</p>
+      <h2 class="sec display"><span class="ln"><span>About</span></span><span class="ln"><span class="o">Us</span> <span class="ast">✳</span></span></h2>
+      <p class="about-lead">Lumexeda is a marketing company and media production house. We take your brand from A to Z: branding, copywriting and ideas, content shooting and directing, publishing, then follow-up and analytics. One team, responsible for the whole journey.</p>
+      <p class="about-sub">No face behind the brand: the whole studio stands behind your project. The face up front? That's our character's job, in every mood and every mode, always on brand.</p>
+      <div class="claim"><span class="box">✳</span> One partner. All solutions.</div>
+    </div>
   </div>
 </section>
 
@@ -989,11 +1020,12 @@ a:focus-visible,button:focus-visible,[tabindex]:focus-visible{outline:2px solid 
     <img src="images/logo-lx.png" alt="Lumexeda LX logo">
     <div class="fl">
       <a href="#reels">Reels</a>
-      <a href="#studio">Studio</a>
+      <a href="#websites">Websites</a>
       <a href="#designs">Designs</a>
+      <a href="#studio">Studio</a>
       <a href="#plans">Plans</a>
       <a href="#services">Services</a>
-      <a href="#websites">Websites</a>
+      <a href="#about">About</a>
       <a href="#contact">Contact</a>
     </div>
     <div class="fs">
@@ -1031,7 +1063,7 @@ b.addEventListener('click',function(){var o=m.classList.toggle('open');b.setAttr
 m.querySelectorAll('a').forEach(function(a){a.addEventListener('click',function(){m.classList.remove('open');b.setAttribute('aria-expanded','false');document.body.style.overflow=''})});
 
 /* reveal */
-var els=document.querySelectorAll('.fi,.stg,.mask,.sec-head,.process');
+var els=document.querySelectorAll('.fi,.stg,.mask,.sec-head,.process,.srow');
 if('IntersectionObserver' in window){
   var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('vis');io.unobserve(e.target)}})},{threshold:.12,rootMargin:'0px 0px -6% 0px'});
   els.forEach(function(el){io.observe(el)});
@@ -1116,6 +1148,18 @@ function sync(){if(reduce.matches){hv.pause();box.classList.remove('is-playing')
 hv.addEventListener('playing',function(){if(!reduce.matches)box.classList.add('is-playing')});
 hv.addEventListener('error',function(){box.classList.remove('is-playing')});
 reduce.addEventListener('change',sync);sync();
+
+/* services preview */
+var pv=document.querySelector('.svc-preview');
+if(pv&&fine.matches&&!reduce.matches){
+  var pimg=pv.querySelector('img'),px=0,py=0,tx2=0,ty2=0,on=false,raf=null;
+  function pl(){px+=(tx2-px)*.14;py+=(ty2-py)*.14;pv.style.transform='translate('+px+'px,'+py+'px) scale('+(on?1:.6)+') rotate('+((tx2-px)*.03)+'deg)';raf=(on||Math.abs(tx2-px)>.5)?requestAnimationFrame(pl):null}
+  document.querySelectorAll('.srow').forEach(function(r){
+    r.addEventListener('mouseenter',function(e){pimg.src=r.dataset.img;if(!on){px=tx2=e.clientX;py=ty2=e.clientY}on=true;pv.classList.add('on');if(!raf)pl()});
+    r.addEventListener('mousemove',function(e){tx2=e.clientX+150;ty2=e.clientY});
+    r.addEventListener('mouseleave',function(){on=false;pv.classList.remove('on');if(!raf)pl()});
+  });
+}
 
 /* studio carousel */
 var sbox=document.querySelector('.location-showcase'),sring=sbox.querySelector('.location-ring'),cards=Array.from(sbox.querySelectorAll('.location-card')),N=cards.length,step=360/N,idx=0,paused=false,visible=false,hover=false,focused=false,timer,pbtn=sbox.querySelector('.location-pause');
