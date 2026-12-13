@@ -206,17 +206,15 @@ h2.sec{font-size:clamp(48px,7vw,108px);margin-top:18px}
 
 /* reels */
 .reels{background:var(--navy-2)}
-.reel-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:16px}
-.reel-grid>*:nth-child(7n+2),.reel-grid>*:nth-child(7n+4),.reel-grid>*:nth-child(7n+6){margin-top:36px}
-.reel-feature{display:grid;grid-template-columns:minmax(260px,340px) 1fr;gap:70px;align-items:center;margin-bottom:70px}
-.reel-feature .reel{border-radius:22px;box-shadow:0 40px 80px rgba(0,0,0,.45)}
-.reel-feature .reel .play i{width:72px;height:72px}
-.rf-copy .tag{font-family:'Oswald',sans-serif;font-size:12px;letter-spacing:.32em;text-transform:uppercase;color:var(--sand);display:flex;align-items:center;gap:12px}
-.rf-copy .tag::before{content:"";width:9px;height:9px;border-radius:50%;background:#E5484D;animation:blink 1.2s steps(2) infinite}
-.rf-copy h3{font-family:'Anton',sans-serif;font-weight:400;text-transform:uppercase;font-size:clamp(44px,6vw,92px);line-height:.94;margin:18px 0 22px}
-.rf-copy p{color:var(--muted-l);font-size:16.5px;max-width:460px}
-.rf-copy ul{list-style:none;display:flex;flex-wrap:wrap;gap:10px;margin-top:26px}
-.rf-copy li{font-family:'Oswald',sans-serif;font-size:11.5px;letter-spacing:.18em;text-transform:uppercase;border:1px solid var(--line-l);padding:7px 14px;border-radius:999px}
+.reel-grid{display:grid;grid-template-columns:repeat(8,1fr);gap:16px}
+.reel-grid>*:nth-child(even){margin-top:36px}
+.rtype{background:radial-gradient(ellipse 120% 80% at 70% 20%,#26338a 0%,var(--navy-2) 55%,var(--navy-4) 100%);display:flex;flex-direction:column;justify-content:center;padding:18px 14px 60px;color:var(--beige);text-decoration:none}
+.rtype .rt-k{font-family:'Oswald',sans-serif;font-size:10px;letter-spacing:.3em;text-transform:uppercase;color:var(--sand)}
+.rtype .rt-n{font-family:'Anton',sans-serif;font-size:clamp(54px,7vw,96px);line-height:.9;margin:8px 0 2px}
+.rtype .rt-n span{color:transparent;-webkit-text-stroke:1.2px var(--sand)}
+.rtype .rt-t{font-family:'Anton',sans-serif;text-transform:uppercase;font-size:clamp(17px,1.6vw,22px);line-height:1.05}
+.rtype .play{align-items:start;padding-top:22%}
+
 .reel{position:relative;display:block;border-radius:16px;overflow:hidden;aspect-ratio:9/16;background:var(--navy-4);margin:0;cursor:pointer;transition:transform .5s var(--out),box-shadow .5s}
 .reel:hover{transform:translateY(-8px);box-shadow:0 30px 60px rgba(0,0,0,.4)}
 .reel::after{content:"";position:absolute;inset:0;border-radius:inherit;border:1px solid rgba(217,199,167,0);transition:border-color .4s;pointer-events:none;z-index:3}
@@ -346,8 +344,8 @@ h2.sec{font-size:clamp(48px,7vw,108px);margin-top:18px}
 .svc-list{border-top:1px solid var(--line-l);counter-reset:s}
 .srow{position:relative;display:grid;grid-template-columns:70px minmax(0,1.15fr) minmax(0,1fr) 56px;gap:30px;align-items:center;padding:30px 24px;border-bottom:1px solid var(--line-l);cursor:default;isolation:isolate;overflow:hidden;transition:color .45s}
 .srow::before{content:"";position:absolute;inset:0;background:var(--beige);transform:scaleY(0);transform-origin:bottom;transition:transform .55s var(--out);z-index:-1}
-.srow:hover,.srow:focus-visible{color:var(--navy)}
-.srow:hover::before,.srow:focus-visible::before{transform:none}
+.srow:hover,.srow:focus-visible,.srow:active{color:var(--navy)}
+.srow:hover::before,.srow:focus-visible::before,.srow:active::before{transform:none}
 .srow .sn{font-family:'Oswald',sans-serif;font-weight:300;font-size:13px;letter-spacing:.3em;color:var(--sand)}
 .srow:hover .sn{color:var(--sand-2)}
 .srow h3{font-family:'Anton',sans-serif;font-weight:400;text-transform:uppercase;font-size:clamp(26px,3.3vw,50px);line-height:1;transition:transform .55s var(--out)}
@@ -357,17 +355,12 @@ h2.sec{font-size:clamp(48px,7vw,108px);margin-top:18px}
 .srow .sar{width:52px;height:52px;border-radius:50%;border:1px solid var(--line-l);display:grid;place-items:center;transition:transform .55s var(--out),background .4s,border-color .4s}
 .srow .sar svg{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 .srow:hover .sar{transform:rotate(45deg);background:var(--navy);border-color:var(--navy);color:var(--beige)}
-.srow .sthumb{display:none}
-.svc-preview{position:fixed;left:0;top:0;width:260px;height:330px;margin:-165px 0 0 -130px;border-radius:16px;overflow:hidden;pointer-events:none;z-index:60;opacity:0;transform:scale(.6);transition:opacity .35s,transform .35s var(--out)}
-.svc-preview.on{opacity:1}
-.svc-preview img{width:100%;height:100%;object-fit:cover;box-shadow:0 30px 60px rgba(0,0,0,.45)}
 .js .svc-list .srow{opacity:0;transform:translateY(30px);transition:opacity .8s var(--ease),transform .8s var(--out),color .45s}
 .js .svc-list .srow.vis{opacity:1;transform:none}
 @media (max-width:860px){
-  .srow{grid-template-columns:44px 1fr 64px;gap:6px 16px;padding:22px 6px}
+  .srow{grid-template-columns:44px 1fr;gap:6px 16px;padding:22px 14px}
   .srow p{grid-column:2/3;grid-row:2}
   .srow .sar{display:none}
-  .srow .sthumb{display:block;grid-column:3;grid-row:1/3;width:64px;height:80px;border-radius:10px;object-fit:cover}
   .srow:hover h3{transform:none}
 }
 
@@ -403,7 +396,25 @@ h2.sec{font-size:clamp(48px,7vw,108px);margin-top:18px}
 .tech-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
 .tcard{background:#fff;border:1px solid var(--line);border-radius:20px;overflow:hidden;display:flex;flex-direction:column;transition:transform .5s var(--out),box-shadow .5s}
 .tcard:hover{transform:translateY(-8px);box-shadow:0 30px 60px rgba(27,37,101,.15)}
-.tshot{position:relative;overflow:hidden;aspect-ratio:16/10;background:var(--navy-4)}
+.tshot{position:relative;overflow:hidden;aspect-ratio:16/10;background:var(--navy-4);container-type:inline-size}
+.lxmock{position:absolute;inset:0;background:radial-gradient(ellipse 80% 70% at 75% 35%,#1d2870 0%,var(--navy-3) 55%,var(--navy-4) 100%);color:var(--beige);overflow:hidden;transition:transform 3.5s var(--ease)}
+.tcard:hover .lxmock{transform:scale(1.04)}
+.lxm-nav{position:absolute;left:5cqw;right:5cqw;top:9cqw;display:flex;align-items:center;justify-content:space-between;font-family:'Oswald',sans-serif;font-size:1.5cqw;letter-spacing:.2em;text-transform:uppercase;color:rgba(244,238,227,.65)}
+.lxm-nav b{font-family:'Poppins',sans-serif;font-weight:600;font-size:3.2cqw;letter-spacing:0;text-transform:none;color:var(--beige)}
+.lxm-nav b sup{color:var(--sand);font-size:.6em}
+.lxm-nav em{font-style:normal;border:1px solid var(--sand);color:var(--sand);border-radius:99px;padding:.8cqw 1.8cqw}
+.lxm-copy{position:absolute;left:5cqw;top:19cqw;width:56cqw}
+.lxm-copy small{display:block;font-family:'Oswald',sans-serif;font-size:1.45cqw;letter-spacing:.28em;text-transform:uppercase;color:var(--sand)}
+.lxm-copy strong{display:block;font-family:'Anton',sans-serif;font-weight:400;text-transform:uppercase;font-size:8.6cqw;line-height:.94;margin-top:2cqw}
+.lxm-copy strong span{color:var(--sand)}
+.lxm-btns{display:flex;gap:1.6cqw;margin-top:3.2cqw}
+.lxm-btns i{font-style:normal;font-family:'Oswald',sans-serif;font-size:1.5cqw;letter-spacing:.16em;text-transform:uppercase;background:var(--sand);color:var(--navy);border-radius:99px;padding:1.2cqw 2.4cqw}
+.lxm-btns i.l{background:none;color:var(--beige);border:1px solid rgba(244,238,227,.5)}
+.lxm-vis{position:absolute;right:3cqw;top:13cqw;width:36cqw;height:44cqw}
+.lxm-ring{position:absolute;left:50%;top:46%;width:34cqw;height:34cqw;margin:-17cqw 0 0 -17cqw;border-radius:50%;border:1px dashed rgba(217,199,167,.35);animation:spin 40s linear infinite}
+.lxm-vis img{position:absolute;left:0;right:0;bottom:0;margin:auto;height:100%;width:auto;object-fit:contain}
+.lxm-band{position:absolute;left:-2%;right:-2%;bottom:3cqw;background:var(--sand);color:var(--navy);font-family:'Oswald',sans-serif;font-size:1.6cqw;letter-spacing:.22em;text-transform:uppercase;white-space:nowrap;padding:1.2cqw 0;transform:rotate(-1.5deg)}
+
 .tshot img{width:100%;height:100%;object-fit:cover;object-position:top;transition:transform 3.5s var(--ease)}
 .tcard:hover .tshot img{transform:translateY(-6%) scale(1.04)}
 .tbar{position:absolute;top:0;left:0;right:0;display:flex;align-items:center;gap:7px;padding:10px 14px;background:linear-gradient(rgba(11,16,52,.85),rgba(11,16,52,0));z-index:2}
@@ -496,9 +507,7 @@ a:focus-visible,button:focus-visible,[tabindex]:focus-visible{outline:2px solid 
 /* ---------- responsive ---------- */
 @media (max-width:1080px){
   .svc-grid{grid-template-columns:repeat(2,1fr)}
-  .reel-grid{gap:10px}
-  .reel-grid>*{margin-top:0!important}
-  .reel-grid .rl{display:none}
+  .reel-grid{grid-template-columns:repeat(4,1fr);gap:14px}
   .tech-grid{grid-template-columns:1fr 1fr}
   .bento{grid-template-columns:1fr 1fr}
   .studio-intro{grid-template-columns:1fr;gap:26px}
@@ -521,9 +530,7 @@ a:focus-visible,button:focus-visible,[tabindex]:focus-visible{outline:2px solid 
   .chip.c1{left:-2%}.chip.c2{right:-2%}
   .sec-head{grid-template-columns:1fr;margin-bottom:40px}
   .reel-grid{grid-template-columns:repeat(2,1fr);gap:12px}
-  .reel-grid .rl{display:block}
-  .reel-feature{grid-template-columns:1fr;gap:28px;margin-bottom:44px}
-  .reel-feature .rf-media{max-width:300px;width:100%;margin:0 auto}
+  .reel-grid>*{margin-top:0!important}
   .tech-grid,.bento,.testi-grid,.organic{grid-template-columns:1fr}
   .pcard.prop{grid-column:auto;padding:30px}
   .organic{padding:34px 26px}
@@ -644,8 +651,8 @@ a:focus-visible,button:focus-visible,[tabindex]:focus-visible{outline:2px solid 
         <a class="dlink" href="https://drive.google.com/drive/folders/1xPA2BPpMxkdV_t_3fJOke3bxpVu8gnLv" target="_blank" rel="noopener">Browse all reels on Drive ↗</a>
       </div>
     </div>
-    <div class="reel-feature fi"><div class="rf-media"><figure class="reel"><video playsinline preload="none" poster="images/reels/reel-16-halawa-box.jpg" data-src="videos/reels/reel-florist-giftbox.mp4" width="720" height="1280" aria-label="Halawa Flowers reel — a florist building a branded purple box of roses and calla lilies"></video><span class="play"><i><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></i></span><a class="reel-src" href="https://drive.google.com/file/d/12m87nGaZXJjbNy9AO8gbCUNOrfzlRGwg/view" target="_blank" rel="noopener">Drive ↗</a><span class="rl">Halawa Flowers — The Box</span></figure></div><div class="rf-copy"><span class="tag">Featured reel</span><h3>Halawa Flowers<br><span class="o">The Box</span></h3><p>A reel we produced for Halawa Flowers: the florist building their signature purple box of roses and calla lilies, shot, styled and edited for the feed. Tap it to watch with sound.</p><ul><li>Shooting</li><li>Styling</li><li>Editing</li><li>Publishing</li></ul></div></div>
     <div class="reel-grid stg">
+      <figure class="reel"><video playsinline preload="none" poster="images/reels/reel-16-halawa-box.jpg" data-src="videos/reels/reel-florist-giftbox.mp4" width="720" height="1280" aria-label="Halawa Flowers reel — a florist building a branded purple box of roses and calla lilies"></video><span class="play"><i><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></i></span><a class="reel-src" href="https://drive.google.com/file/d/12m87nGaZXJjbNy9AO8gbCUNOrfzlRGwg/view" target="_blank" rel="noopener">Drive ↗</a><span class="rl">Halawa Flowers — The Box</span></figure>
       <figure class="reel"><video playsinline preload="none" poster="images/reels/reel-17-nubet-collection.jpg" data-src="videos/reels/reel-candles.mp4" width="720" height="1280" aria-label="NUBET reel — the full candle range styled on a fur throw"></video><span class="play"><i><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></i></span><a class="reel-src" href="https://drive.google.com/file/d/1tNssZvdWN21gdZoC28EuvaMJI6TiU7kT/view" target="_blank" rel="noopener">Drive ↗</a><span class="rl">NUBET — The Candle Collection</span></figure>
       <a class="reel" href="https://drive.google.com/file/d/1sSLuiH9NgAz4PI5FRkDhAIvc7DPk36Fd/view" target="_blank" rel="noopener"><img src="images/reels/reel-03-men-250-offers.jpg" alt="Men's clothing reel — the 250 offers" loading="lazy"><span class="play"><i><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></i></span><span class="rl">Men's Clothing — The 250 Offers</span></a>
       <a class="reel" href="https://drive.google.com/file/d/1bS0AFXxWlEuD1vauf4T_iHZoLV-ylclm/view" target="_blank" rel="noopener"><img src="images/reels/reel-15-halawa-story.jpg" alt="Halawa Flowers reel — a hand-tied bouquet for no occasion" loading="lazy"><span class="play"><i><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></i></span><span class="rl">Halawa Flowers — Flowers for No Reason</span></a>
@@ -660,6 +667,7 @@ a:focus-visible,button:focus-visible,[tabindex]:focus-visible{outline:2px solid 
       <figure class="reel"><video playsinline preload="none" poster="images/reels/reel-07-clinic-story.jpg" data-src="videos/reels/reel-pt-clinic.mp4" width="720" height="1280" aria-label="Physical therapy reel — clinic story"></video><span class="play"><i><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></i></span><a class="reel-src" href="https://drive.google.com/file/d/1BAZ41BXMaNn_wvtPxeza-RhzVjbbgA__/view" target="_blank" rel="noopener">Drive ↗</a><span class="rl">Physical Therapy — Clinic Story</span></figure>
       <a class="reel" href="https://drive.google.com/file/d/1ocS_eq-tQk33I2Y_abVFFnv3njVPb890/view" target="_blank" rel="noopener"><img src="images/reels/reel-11-cellulite-lipedema.jpg" alt="Physical therapy educational reel — cellulite vs lipedema" loading="lazy"><span class="play"><i><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></i></span><span class="rl">Physical Therapy — Cellulite vs. Lipedema</span></a>
       <a class="reel" href="https://drive.google.com/file/d/1uCIoKNClPu5SWiLssdjlngXwXjD4ZQwm/view" target="_blank" rel="noopener"><img src="images/reels/reel-01-personal-brand.jpg" alt="Personal brand reel — How do I start in marketing" loading="lazy"><span class="play"><i><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></i></span><span class="rl">Personal Brand — How I started in marketing</span></a>
+      <a class="reel rtype" href="https://drive.google.com/file/d/1ycfle2FLX43-n4vKplotRV1Pc9FAYnC1/view" target="_blank" rel="noopener" aria-label="Personal brand reel: the 30-day marketing challenge, opens on Drive"><span class="rt-k">Personal Brand</span><span class="rt-n">30<span>D</span></span><span class="rt-t">Marketing<br>Challenge</span><span class="play"><i><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></i></span><span class="rl">Personal Brand — The 30-Day Marketing Challenge</span></a>
     </div>
   </div>
 </section>
@@ -718,7 +726,7 @@ a:focus-visible,button:focus-visible,[tabindex]:focus-visible{outline:2px solid 
       <div class="tcard">
         <div class="tshot">
           <div class="tbar"><i></i><i></i><i></i><span class="url">lumexeda-studio.vercel.app</span></div>
-          <img src="images/tech-lumexeda-new.jpg" alt="Lumexeda studio website homepage" loading="lazy">
+          <div class="lxmock" role="img" aria-label="The new Lumexeda studio homepage: a navy hero with the headline Content that sells your products and the studio character"><div class="lxm-nav"><b>Lumexeda<sup>✳</sup></b><span>Reels · Websites · Designs · Studio</span><em>Start a Project</em></div><div class="lxm-copy"><small>Marketing Company &amp; Media Production House</small><strong>Content that<br><span>sells your</span><br>products</strong><div class="lxm-btns"><i>Start a Project →</i><i class="l">See Our Work</i></div></div><div class="lxm-vis"><div class="lxm-ring"></div><img src="images/char-clean.webp" alt="" loading="lazy"></div><div class="lxm-band">Product Shoots ✳ Reels ✳ Post Designs ✳ Content Plans ✳ Scripts ✳ Page Management ✳ Online Stores</div></div>
         </div>
         <div class="tbody">
           <span class="tlabel">Studio Website</span>
@@ -938,18 +946,17 @@ a:focus-visible,button:focus-visible,[tabindex]:focus-visible{outline:2px solid 
       <p class="sec-note">From the plan and the scripts to the shoot, the designs, publishing and the monthly report: one team owns your page end to end.</p>
     </div>
     <div class="svc-list">
-      <div class="srow" tabindex="0" data-img="images/bts-camera-seated.jpg"><span class="sn">01</span><h3>Professional Production</h3><p>Full studio setup with professional cameras, lighting &amp; audio, shot and directed in-studio or on location.</p><img class="sthumb" src="images/bts-camera-seated.jpg" alt="" loading="lazy"><span class="sar" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 17L17 7M8 7h9v9"/></svg></span></div>
-      <div class="srow" tabindex="0" data-img="images/work-farag-moodboard-light.jpg"><span class="sn">02</span><h3>Brand Identity</h3><p>Logo design, brand guidelines, visual identity and complete brand styling.</p><img class="sthumb" src="images/work-farag-moodboard-light.jpg" alt="" loading="lazy"><span class="sar" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 17L17 7M8 7h9v9"/></svg></span></div>
-      <div class="srow" tabindex="0" data-img="images/work-mai-grid-1.jpg"><span class="sn">03</span><h3>Social Media Management</h3><p>Complete page management to grow your brand and engage your audience.</p><img class="sthumb" src="images/work-mai-grid-1.jpg" alt="" loading="lazy"><span class="sar" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 17L17 7M8 7h9v9"/></svg></span></div>
-      <div class="srow" tabindex="0" data-img="images/halawa-post-1.jpg"><span class="sn">04</span><h3>Social Media Designs</h3><p>Eye-catching, on-brand designs for posts, stories, ads and more.</p><img class="sthumb" src="images/halawa-post-1.jpg" alt="" loading="lazy"><span class="sar" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 17L17 7M8 7h9v9"/></svg></span></div>
-      <div class="srow" tabindex="0" data-img="images/work-mai-roadmap.jpg"><span class="sn">05</span><h3>Content Strategy</h3><p>Data-driven content plans tailored to your goals and audience.</p><img class="sthumb" src="images/work-mai-roadmap.jpg" alt="" loading="lazy"><span class="sar" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 17L17 7M8 7h9v9"/></svg></span></div>
-      <div class="srow" tabindex="0" data-img="images/reels/reel-17-nubet-collection.jpg"><span class="sn">06</span><h3>Reels &amp; Short-Form Videos</h3><p>Creative reels, trending edits and storytelling videos that drive reach and results.</p><img class="sthumb" src="images/reels/reel-17-nubet-collection.jpg" alt="" loading="lazy"><span class="sar" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 17L17 7M8 7h9v9"/></svg></span></div>
-      <div class="srow" tabindex="0" data-img="images/work-halawa-concepts.jpg"><span class="sn">07</span><h3>Creative Concepts</h3><p>Fresh ideas, content angles and campaign concepts that make your brand stand out.</p><img class="sthumb" src="images/work-halawa-concepts.jpg" alt="" loading="lazy"><span class="sar" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 17L17 7M8 7h9v9"/></svg></span></div>
-      <div class="srow" tabindex="0" data-img="images/char-scene-presenting.jpg"><span class="sn">08</span><h3>Analytics &amp; Reporting</h3><p>Performance tracking, insights and monthly reports to measure growth and optimize results.</p><img class="sthumb" src="images/char-scene-presenting.jpg" alt="" loading="lazy"><span class="sar" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 17L17 7M8 7h9v9"/></svg></span></div>
-      <div class="srow" tabindex="0" data-img="images/char-face-thinking.jpg"><span class="sn">09</span><h3>Copywriting &amp; Scripts</h3><p>Captions, reel scripts and page copy written in your brand's voice, in Arabic or English.</p><img class="sthumb" src="images/char-face-thinking.jpg" alt="" loading="lazy"><span class="sar" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 17L17 7M8 7h9v9"/></svg></span></div>
-      <div class="srow" tabindex="0" data-img="images/tech-nubet.jpg"><span class="sn">10</span><h3>Websites &amp; Digital Products</h3><p>Websites, online stores and portfolios, designed, built and launched by our technical team.</p><img class="sthumb" src="images/tech-nubet.jpg" alt="" loading="lazy"><span class="sar" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 17L17 7M8 7h9v9"/></svg></span></div>
+      <div class="srow" tabindex="0"><span class="sn">01</span><h3>Professional Production</h3><p>Full studio setup with professional cameras, lighting &amp; audio, shot and directed in-studio or on location.</p><span class="sar" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 17L17 7M8 7h9v9"/></svg></span></div>
+      <div class="srow" tabindex="0"><span class="sn">02</span><h3>Brand Identity</h3><p>Logo design, brand guidelines, visual identity and complete brand styling.</p><span class="sar" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 17L17 7M8 7h9v9"/></svg></span></div>
+      <div class="srow" tabindex="0"><span class="sn">03</span><h3>Social Media Management</h3><p>Complete page management to grow your brand and engage your audience.</p><span class="sar" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 17L17 7M8 7h9v9"/></svg></span></div>
+      <div class="srow" tabindex="0"><span class="sn">04</span><h3>Social Media Designs</h3><p>Eye-catching, on-brand designs for posts, stories, ads and more.</p><span class="sar" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 17L17 7M8 7h9v9"/></svg></span></div>
+      <div class="srow" tabindex="0"><span class="sn">05</span><h3>Content Strategy</h3><p>Data-driven content plans tailored to your goals and audience.</p><span class="sar" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 17L17 7M8 7h9v9"/></svg></span></div>
+      <div class="srow" tabindex="0"><span class="sn">06</span><h3>Reels &amp; Short-Form Videos</h3><p>Creative reels, trending edits and storytelling videos that drive reach and results.</p><span class="sar" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 17L17 7M8 7h9v9"/></svg></span></div>
+      <div class="srow" tabindex="0"><span class="sn">07</span><h3>Creative Concepts</h3><p>Fresh ideas, content angles and campaign concepts that make your brand stand out.</p><span class="sar" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 17L17 7M8 7h9v9"/></svg></span></div>
+      <div class="srow" tabindex="0"><span class="sn">08</span><h3>Analytics &amp; Reporting</h3><p>Performance tracking, insights and monthly reports to measure growth and optimize results.</p><span class="sar" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 17L17 7M8 7h9v9"/></svg></span></div>
+      <div class="srow" tabindex="0"><span class="sn">09</span><h3>Copywriting &amp; Scripts</h3><p>Captions, reel scripts and page copy written in your brand's voice, in Arabic or English.</p><span class="sar" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 17L17 7M8 7h9v9"/></svg></span></div>
+      <div class="srow" tabindex="0"><span class="sn">10</span><h3>Websites &amp; Digital Products</h3><p>Websites, online stores and portfolios, designed, built and launched by our technical team.</p><span class="sar" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 17L17 7M8 7h9v9"/></svg></span></div>
     </div>
-    <div class="svc-preview" aria-hidden="true"><img alt=""></div>
     <div class="process fi" aria-label="How we work">
       <h3>How We Work</h3>
       <ol class="steps">
@@ -1148,18 +1155,6 @@ function sync(){if(reduce.matches){hv.pause();box.classList.remove('is-playing')
 hv.addEventListener('playing',function(){if(!reduce.matches)box.classList.add('is-playing')});
 hv.addEventListener('error',function(){box.classList.remove('is-playing')});
 reduce.addEventListener('change',sync);sync();
-
-/* services preview */
-var pv=document.querySelector('.svc-preview');
-if(pv&&fine.matches&&!reduce.matches){
-  var pimg=pv.querySelector('img'),px=0,py=0,tx2=0,ty2=0,on=false,raf=null;
-  function pl(){px+=(tx2-px)*.14;py+=(ty2-py)*.14;pv.style.transform='translate('+px+'px,'+py+'px) scale('+(on?1:.6)+') rotate('+((tx2-px)*.03)+'deg)';raf=(on||Math.abs(tx2-px)>.5)?requestAnimationFrame(pl):null}
-  document.querySelectorAll('.srow').forEach(function(r){
-    r.addEventListener('mouseenter',function(e){pimg.src=r.dataset.img;if(!on){px=tx2=e.clientX;py=ty2=e.clientY}on=true;pv.classList.add('on');if(!raf)pl()});
-    r.addEventListener('mousemove',function(e){tx2=e.clientX+150;ty2=e.clientY});
-    r.addEventListener('mouseleave',function(){on=false;pv.classList.remove('on');if(!raf)pl()});
-  });
-}
 
 /* studio carousel */
 var sbox=document.querySelector('.location-showcase'),sring=sbox.querySelector('.location-ring'),cards=Array.from(sbox.querySelectorAll('.location-card')),N=cards.length,step=360/N,idx=0,paused=false,visible=false,hover=false,focused=false,timer,pbtn=sbox.querySelector('.location-pause');
