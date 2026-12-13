@@ -319,7 +319,7 @@ h2.sec{font-size:clamp(48px,7vw,108px);margin-top:18px}
 .pcard figcaption b{font-family:'Anton',sans-serif;font-weight:400;text-transform:uppercase;font-size:18px;letter-spacing:.02em}
 .pcard figcaption span{font-family:'Oswald',sans-serif;font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--sand-2);white-space:nowrap}
 .pcard.prop{grid-column:span 2;cursor:default;background:var(--navy);color:var(--beige);border:0;padding:40px;display:flex;flex-direction:column;justify-content:space-between;gap:26px;overflow:hidden}
-.pcard.prop::after{content:"✳";position:absolute;right:-20px;top:-60px;font-size:240px;line-height:1;color:rgba(217,199,167,.13);animation:spin 40s linear infinite}
+.pcard.prop::after{content:"✳︎";position:absolute;right:-20px;top:-60px;font-size:240px;line-height:1;color:rgba(217,199,167,.13);animation:spin 40s linear infinite}
 .pcard.prop h3{font-family:'Anton',sans-serif;font-weight:400;text-transform:uppercase;font-size:clamp(28px,3.4vw,44px);line-height:1;position:relative}
 .pcard.prop p{max-width:520px;color:var(--muted-l);position:relative}
 .pcard.prop ul{list-style:none;display:flex;flex-wrap:wrap;gap:10px;position:relative}
@@ -393,7 +393,7 @@ h2.sec{font-size:clamp(48px,7vw,108px);margin-top:18px}
 .steps p{font-size:14px;color:var(--muted-l)}
 .goals{display:flex;flex-wrap:wrap;gap:10px;margin-top:60px}
 .goals span{font-family:'Oswald',sans-serif;font-size:12px;letter-spacing:.18em;text-transform:uppercase;padding:9px 16px;border-radius:999px;background:rgba(244,238,227,.07);border:1px solid var(--line-l)}
-.goals span::before{content:"✳ ";color:var(--sand)}
+.goals span::before{content:"✳︎ ";color:var(--sand)}
 
 /* websites */
 .tech-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
@@ -447,7 +447,8 @@ h2.sec{font-size:clamp(48px,7vw,108px);margin-top:18px}
 /* results */
 .results{background:var(--beige)}
 .organic{background:var(--navy);color:var(--beige);border-radius:24px;padding:50px;display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center;position:relative;overflow:hidden}
-.organic::after{content:"✳";position:absolute;right:-30px;top:-70px;font-size:260px;line-height:1;color:rgba(217,199,167,.14);animation:spin 50s linear infinite}
+.organic::after{content:"✳︎";position:absolute;right:-30px;top:-70px;font-size:260px;line-height:1;color:rgba(217,199,167,.14);animation:spin 50s linear infinite}
+@media(max-width:600px){.organic::after,.pcard.prop::after{font-size:150px;top:-36px;right:-24px}}
 .organic .big{font-family:'Anton',sans-serif;text-transform:uppercase;font-size:clamp(34px,4.6vw,62px);line-height:1}
 .organic .big span{color:var(--sand)}
 .organic p{color:var(--muted-l);font-size:16px;position:relative;z-index:1}
@@ -460,7 +461,7 @@ h2.sec{font-size:clamp(48px,7vw,108px);margin-top:18px}
 .testi:hover{transform:translateY(-6px);box-shadow:0 26px 50px rgba(27,37,101,.12)}
 .testi .s{font-size:15.5px;color:var(--muted);line-height:1.75;margin-top:16px}
 .testi .who{margin-top:22px;font-family:'Oswald',sans-serif;font-size:12px;letter-spacing:.22em;text-transform:uppercase;display:flex;align-items:center;gap:10px}
-.testi .who::before{content:"✳";color:var(--sand-2)}
+.testi .who::before{content:"✳︎";color:var(--sand-2)}
 
 /* contact */
 .contact{background:var(--navy-4);text-align:center;overflow:hidden;padding:150px 0 130px}
@@ -567,7 +568,7 @@ a:focus-visible,button:focus-visible,[tabindex]:focus-visible{outline:2px solid 
 </head>
 <body>
 <div class="loader" aria-hidden="true">
-  <div class="lw"><span>L</span><span style="animation-delay:.04s">u</span><span style="animation-delay:.08s">m</span><span style="animation-delay:.12s">e</span><span style="animation-delay:.16s">x</span><span style="animation-delay:.2s">e</span><span style="animation-delay:.24s">d</span><span style="animation-delay:.28s">a</span><span style="animation-delay:.32s;color:#D9C7A7">✳</span></div>
+  <div class="lw"><span>L</span><span style="animation-delay:.04s">u</span><span style="animation-delay:.08s">m</span><span style="animation-delay:.12s">e</span><span style="animation-delay:.16s">x</span><span style="animation-delay:.2s">e</span><span style="animation-delay:.24s">d</span><span style="animation-delay:.28s">a</span><span style="animation-delay:.32s;color:#D9C7A7">✳︎</span></div>
   <div class="lbar"><i></i></div>
   <small>Studio &amp; Media</small>
 </div>
@@ -576,7 +577,7 @@ a:focus-visible,button:focus-visible,[tabindex]:focus-visible{outline:2px solid 
 
 <nav id="nav">
   <div class="wrap nav-in">
-    <a href="#top" class="wordmark" aria-label="Lumexeda home">Lumexeda<sup>✳</sup></a>
+    <a href="#top" class="wordmark" aria-label="Lumexeda home">Lumexeda<sup>✳︎</sup></a>
     <div class="nav-links">
       <a href="#reels">Reels</a>
       <a href="#websites">Websites</a>
@@ -604,14 +605,14 @@ a:focus-visible,button:focus-visible,[tabindex]:focus-visible{outline:2px solid 
 
 <header class="hero dark" id="top">
   <div class="hero-dots" aria-hidden="true"></div>
-  <div class="hero-ghost" aria-hidden="true">Create ✳ Produce ✳ Grow ✳ Create ✳ Produce ✳ Grow ✳</div>
+  <div class="hero-ghost" aria-hidden="true">Create ✳︎ Produce ✳︎ Grow ✳︎ Create ✳︎ Produce ✳︎ Grow ✳︎</div>
   <div class="wrap hero-grid">
     <div>
       <p class="eyebrow fade-up">Marketing Company &amp; Media Production House</p>
       <h1 class="display">
         <span class="ln"><span>Content that</span></span>
         <span class="ln"><span class="s">sells your</span></span>
-        <span class="ln"><span>products<span class="ast" style="font-size:.5em;vertical-align:top;margin-left:.08em">✳</span></span></span>
+        <span class="ln"><span>products<span class="ast" style="font-size:.5em;vertical-align:top;margin-left:.08em">✳︎</span></span></span>
       </h1>
       <p class="hero-copy fade-up d1">For stores and brands with products to sell: we plan the content, write the scripts, shoot it in our studio, design every post, publish it and report back every month. We <span class="rot" aria-hidden="true"><b class="on">shoot it.</b><b>design it.</b><b>post it.</b><b>grow it.</b></span><span class="sr" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">shoot it, design it, post it and grow it.</span></p>
       <div class="hero-cta fade-up d2">
@@ -637,8 +638,8 @@ a:focus-visible,button:focus-visible,[tabindex]:focus-visible{outline:2px solid 
   </div>
   <div class="scroll-cue" aria-hidden="true"><i></i>Scroll</div>
   <div class="bands" aria-hidden="true">
-    <div class="band b2"><div class="track"><span>Create <i>✳</i> Produce <i>✳</i> Grow <i>✳</i> Create <i>✳</i> Produce <i>✳</i> Grow <i>✳</i></span><span>Create <i>✳</i> Produce <i>✳</i> Grow <i>✳</i> Create <i>✳</i> Produce <i>✳</i> Grow <i>✳</i></span></div></div>
-    <div class="band b1"><div class="track"><span>Product Shoots <i>✳</i> Reels &amp; Short-Form <i>✳</i> Post Designs <i>✳</i> Content Plans <i>✳</i> Scripts <i>✳</i> Page Management <i>✳</i> Online Stores <i>✳</i> Monthly Reports <i>✳</i></span><span>Product Shoots <i>✳</i> Reels &amp; Short-Form <i>✳</i> Post Designs <i>✳</i> Content Plans <i>✳</i> Scripts <i>✳</i> Page Management <i>✳</i> Online Stores <i>✳</i> Monthly Reports <i>✳</i></span></div></div>
+    <div class="band b2"><div class="track"><span>Create <i>✳︎</i> Produce <i>✳︎</i> Grow <i>✳︎</i> Create <i>✳︎</i> Produce <i>✳︎</i> Grow <i>✳︎</i></span><span>Create <i>✳︎</i> Produce <i>✳︎</i> Grow <i>✳︎</i> Create <i>✳︎</i> Produce <i>✳︎</i> Grow <i>✳︎</i></span></div></div>
+    <div class="band b1"><div class="track"><span>Product Shoots <i>✳︎</i> Reels &amp; Short-Form <i>✳︎</i> Post Designs <i>✳︎</i> Content Plans <i>✳︎</i> Scripts <i>✳︎</i> Page Management <i>✳︎</i> Online Stores <i>✳︎</i> Monthly Reports <i>✳︎</i></span><span>Product Shoots <i>✳︎</i> Reels &amp; Short-Form <i>✳︎</i> Post Designs <i>✳︎</i> Content Plans <i>✳︎</i> Scripts <i>✳︎</i> Page Management <i>✳︎</i> Online Stores <i>✳︎</i> Monthly Reports <i>✳︎</i></span></div></div>
   </div>
 </header>
 
@@ -729,7 +730,7 @@ a:focus-visible,button:focus-visible,[tabindex]:focus-visible{outline:2px solid 
       <div class="tcard">
         <div class="tshot">
           <div class="tbar"><i></i><i></i><i></i><span class="url">lumexeda-studio.vercel.app</span></div>
-          <div class="lxmock" role="img" aria-label="The new Lumexeda studio homepage: a navy hero with the headline Content that sells your products and the studio character"><div class="lxm-nav"><b>Lumexeda<sup>✳</sup></b><span>Reels · Websites · Designs · Studio</span><em>Start a Project</em></div><div class="lxm-copy"><small>Marketing Company &amp; Media Production House</small><strong>Content that<br><span>sells your</span><br>products</strong><div class="lxm-btns"><i>Start a Project →</i><i class="l">See Our Work</i></div></div><div class="lxm-vis"><div class="lxm-ring"></div><img src="images/char-clean.webp" alt="" loading="lazy"></div><div class="lxm-band">Product Shoots ✳ Reels ✳ Post Designs ✳ Content Plans ✳ Scripts ✳ Page Management ✳ Online Stores</div></div>
+          <div class="lxmock" role="img" aria-label="The new Lumexeda studio homepage: a navy hero with the headline Content that sells your products and the studio character"><div class="lxm-nav"><b>Lumexeda<sup>✳︎</sup></b><span>Reels · Websites · Designs · Studio</span><em>Start a Project</em></div><div class="lxm-copy"><small>Marketing Company &amp; Media Production House</small><strong>Content that<br><span>sells your</span><br>products</strong><div class="lxm-btns"><i>Start a Project →</i><i class="l">See Our Work</i></div></div><div class="lxm-vis"><div class="lxm-ring"></div><img src="images/char-clean.webp" alt="" loading="lazy"></div><div class="lxm-band">Product Shoots ✳︎ Reels ✳︎ Post Designs ✳︎ Content Plans ✳︎ Scripts ✳︎ Page Management ✳︎ Online Stores</div></div>
         </div>
         <div class="tbody">
           <span class="tlabel">Studio Website</span>
@@ -978,10 +979,10 @@ a:focus-visible,button:focus-visible,[tabindex]:focus-visible{outline:2px solid 
   <div class="wrap">
     <div class="about-in fi">
       <p class="sec-idx">09 · Who we are</p>
-      <h2 class="sec display"><span class="ln"><span>About</span></span><span class="ln"><span class="o">Us</span> <span class="ast">✳</span></span></h2>
+      <h2 class="sec display"><span class="ln"><span>About</span></span><span class="ln"><span class="o">Us</span> <span class="ast">✳︎</span></span></h2>
       <p class="about-lead">Lumexeda is a marketing company and media production house. We take your brand from A to Z: branding, copywriting and ideas, content shooting and directing, publishing, then follow-up and analytics. One team, responsible for the whole journey.</p>
       <p class="about-sub">No face behind the brand: the whole studio stands behind your project. The face up front? That's our character's job, in every mood and every mode, always on brand.</p>
-      <div class="claim"><span class="box">✳</span> One partner. All solutions.</div>
+      <div class="claim"><span class="box">✳︎</span> One partner. All solutions.</div>
     </div>
   </div>
 </section>
